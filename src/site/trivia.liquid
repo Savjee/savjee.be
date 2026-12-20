@@ -6,16 +6,25 @@ eyebrow: Trivia
 intro: "I honestly don't know how I come up with these questions..."
 ---
 
-<div class="grid gap-4 sm:grid-cols-2">
+<div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
     {% for trivia in collections.trivia %}
-        <article class="group relative flex items-start gap-4 rounded-2xl border border-line bg-raised p-6 shadow-card transition hover:-translate-y-0.5 hover:shadow-card-hover">
-            <span class="shrink-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 text-lg font-extrabold text-accent-strong" aria-hidden="true">?</span>
-            <div>
-                <h2 class="text-lg font-bold leading-snug tracking-tight text-heading">
-                    <a href="{{trivia.url}}" class="link-plain stretched-link">{{trivia.data.title}}</a>
-                </h2>
-                <p class="mt-2 text-sm font-semibold text-accent-strong">Find out &rarr;</p>
+        {% assign thumbnail = trivia | getThumbnailUrl %}
+        <article class="card group">
+            <div class="mb-4">
+                {% if thumbnail %}
+                    <div class="media">
+                    {% xd_img %}
+                        <img src="{{ thumbnail }}" loading="lazy" {{ thumbnail | htmlImageSize }} alt="Illustration for '{{ trivia.data.title }}'" />
+                    {% endxd_img %}
+                    </div>
+                {% else %}
+                    {% render "components/thumbnail-fallback.html", seed: trivia.fileSlug %}
+                {% endif %}
             </div>
+            <h2 class="text-lg font-bold leading-snug tracking-tight text-heading">
+                <a href="{{ trivia.url }}" class="link-plain stretched-link">{{ trivia.data.title }}</a>
+            </h2>
+            <p class="mt-auto pt-3 text-sm font-semibold text-accent-strong">Find out &rarr;</p>
         </article>
     {% endfor %}
 </div>

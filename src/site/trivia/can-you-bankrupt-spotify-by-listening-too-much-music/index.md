@@ -1,6 +1,8 @@
 ---
 title: "Can you bankrupt Spotify by listening too much music?"
 date: 2024-07-02
+thumbnail: true
+upload_directory: /uploads/2024-07-bankrupt-spotify
 ---
 
 I'm an avid Spotify user. I listen to music pretty much the entire working day. 

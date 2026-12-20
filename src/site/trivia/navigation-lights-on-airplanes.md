@@ -1,6 +1,8 @@
 ---
 title: "Navigation Lights: The Blinking Lights on Plane Wings"
 date: 2024-09-17
+thumbnail: true
+upload_directory: /uploads/2024-09-navigation-lights-airplanes
 ---
 
 I built a nightlight for my son's room in the shape of an airplane, and I wanted to make it as realistic as possible.

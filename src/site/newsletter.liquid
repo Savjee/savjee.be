@@ -2,42 +2,60 @@
 layout: page
 title: "Newsletter"
 quote: "The internet’s weirdest smart stories, curated by a human. One high-signal email per month."
+no_title: true
 ---
 
+{% assign editionCount = collections.newsletter | size %}
+{% assign roundedEditionCount = editionCount | divided_by: 5 | floor | times: 5 %}
+{% assign checkIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>' %}
+
 <div>
-    <div class="md:grid md:grid-cols-2 md:gap-8 items-start">
+    <div class="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-12 lg:items-center">
         <div>
-            <h2 class="text-3xl font-bold pb-4 dark:text-savjeewhite">The internet’s weirdest science & tech newsletter.</h2>
-            <p class="prose dark:prose-dark">
+            <p class="eyebrow">Newsletter</p>
+            <h1 class="mt-3 max-w-2xl text-4xl md:text-5xl font-extrabold tracking-tightest leading-[1.05] text-heading text-balance">The internet’s weirdest science &amp; tech newsletter.</h1>
+            <p class="mt-5 text-lg leading-relaxed text-body">
                 One entertaining 5-minute read per month with the internet’s weirdest smart stories.
                 <br>No AI slop. No spam. Just cool science, tech, and nerdy finds worth your time.
             </p>
 
-            <ul class="mt-6 space-y-2 dark:text-savjeewhite">
-                <li>✅ Humanly curated</li>
-                <li>✅ 5-minute entertaining read, just once a month</li>
-                <li>✅ Cool stories and other nerdy finds that will spark your curiosity</li>
+            <ul class="mt-6 space-y-3 text-ink">
+                <li class="flex gap-3"><span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent-strong [&>svg]:w-3.5 [&>svg]:h-3.5">{{ checkIcon }}</span>Humanly curated</li>
+                <li class="flex gap-3"><span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent-strong [&>svg]:w-3.5 [&>svg]:h-3.5">{{ checkIcon }}</span>5-minute entertaining read, just once a month</li>
+                <li class="flex gap-3"><span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent-strong [&>svg]:w-3.5 [&>svg]:h-3.5">{{ checkIcon }}</span>Cool stories and other nerdy finds that will spark your curiosity</li>
             </ul>
 
-            {% assign editionCount = collections.newsletter | size %}
-            {% assign roundedEditionCount = editionCount | divided_by: 5 | floor | times: 5 %}
-            <p class="pt-6 text-savjeelightgrey3 dark:text-savjeelightgrey3">Published since 2021 • {{ roundedEditionCount }}+ editions shipped</p>
+            <p class="mt-6 meta">Published since 2021 &middot; {{ roundedEditionCount }}+ editions shipped</p>
         </div>
 
-        <div class="mt-6 md:mt-0">
+        <div>
             {% render "components/newsletter-box.html", noDescription: true, turnstileSitekey: turnstile.sitekey %}
         </div>
     </div>
 
-    {% assign newslettersByYear = collections.newsletter | groupByYear %}
-    {% for yearObj in newslettersByYear reversed %}
-        <h3 class="text-2xl font-bold pb-4 pt-16 dark:text-savjeewhite">{{ yearObj.year }}</h3>
+    <section class="mt-20 md:mt-24" aria-labelledby="archive">
+        <h2 id="archive" class="section-title">Past editions</h2>
 
-        {% for newsletter in yearObj.posts reversed %}
-            <div class="py-3 leading-tight border-b border-b-savjeelightgrey4 last:border-none">
-                <a href="{{newsletter.url}}" class="no-underline hover:underline">{{newsletter.data.title}}</a><br>
-                <span class="text-savjeelightgrey3 text-sm">Sent on {{newsletter.date | date: "%B %e, %Y" }}</span>
+        {% assign newslettersByYear = collections.newsletter | groupByYear %}
+        {% for yearObj in newslettersByYear reversed %}
+            <div class="mt-10">
+                <h3 class="mb-4 text-xl font-extrabold tracking-tight text-heading">{{ yearObj.year }}</h3>
+
+                <ul class="divide-y divide-line rounded-2xl border border-line bg-raised">
+                {% for newsletter in yearObj.posts reversed %}
+                    {% assign prefix = "#" | append: newsletter.data.number | append: ": " %}
+                    <li class="group relative flex items-start gap-4 px-5 py-4 transition hover:bg-surface first:rounded-t-2xl last:rounded-b-2xl">
+                        {% if newsletter.data.number %}
+                        <span class="mt-0.5 shrink-0 inline-flex min-w-[2.75rem] justify-center rounded-md bg-surface px-2 py-0.5 text-xs font-bold tabular-nums text-muted ring-1 ring-line group-hover:bg-accent/10 group-hover:text-accent-strong group-hover:ring-accent/30">#{{ newsletter.data.number }}</span>
+                        {% endif %}
+                        <div class="flex-1 min-w-0 md:flex md:items-baseline md:justify-between md:gap-6">
+                            <a href="{{newsletter.url}}" class="link-plain stretched-link font-semibold text-heading leading-snug">{{ newsletter.data.title | remove_first: prefix }}</a>
+                            <span class="block md:inline shrink-0 mt-1 md:mt-0 meta tabular-nums">{{ newsletter.date | date: "%b %-d" }}</span>
+                        </div>
+                    </li>
+                {% endfor %}
+                </ul>
             </div>
         {% endfor %}
-    {% endfor %}
+    </section>
 </div>

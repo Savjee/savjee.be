@@ -1,12 +1,14 @@
-<div class="relative group hover:cursor-pointer youtube-embed {% if shortform %}md:max-w-md mx-auto {% endif %}" data-videoid="{{videoId}}">
-  <div class="player absolute top-0 bottom-0 left-0 right-0"></div>
+<div class="relative group cursor-pointer overflow-hidden rounded-xl bg-navy-900 ring-1 ring-line shadow-card youtube-embed {% if shortform %}md:max-w-md mx-auto {% endif %}" data-videoid="{{videoId}}" data-title="{{ videoDescription | escape }}" role="button" tabindex="0" aria-label="Play video{% if videoDescription %}: {{ videoDescription | escape }}{% endif %}">
+  <div class="player absolute inset-0"></div>
 
-  {% comment %} Backdrop {% endcomment %}
-  <div class="absolute inset-0 bg-savjeeblack opacity-40 group-hover:opacity-10 transition-opacity"></div>
+  {% comment %} Backdrop: subtle so thumbnails keep their colors {% endcomment %}
+  <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-black/0 to-black/0 group-hover:from-black/20 transition"></div>
 
   {% comment %} Play Button {% endcomment %}
   <div class="absolute inset-0 items-center justify-center flex">
-    <div class="play-button w-20 h-14 group-hover:grayscale-[30%]"></div>
+    <div class="play-button w-[4.5rem] h-[4.5rem] md:w-20 md:h-20 group-hover:scale-110">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.03-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>
+    </div>
   </div>
 
   {% comment %} Thumbnail (with WebP support) {% endcomment %}
@@ -15,12 +17,12 @@
       loading="lazy"
       {% if shortform %}
         src="https://i.ytimg.com/vi/{{videoId}}/oar2.jpg"
-        class="w-full aspect-[9/16]"
+        class="w-full aspect-[9/16] object-cover"
         height="320"
         width="180"
       {% else %}
         src="https://i.ytimg.com/vi/{{videoId}}/maxresdefault.jpg"
-        class="w-full py-0 aspect-[16/9]"
+        class="w-full py-0 aspect-[16/9] object-cover"
         width="320"
         height="180"
       {% endif %}

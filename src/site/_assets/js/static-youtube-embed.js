@@ -38,11 +38,21 @@ document.addEventListener('DOMContentLoaded', function () {
         
         embed.addEventListener('click', () => {
             const iframe = document.createElement("iframe");
-            iframe.src =  embedUrl
+            iframe.src = embedUrl;
+            iframe.title = embed.dataset.title || "YouTube video player";
+            iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+            iframe.allowFullscreen = true;
 
-            const player = embed.parentNode.querySelector(".player");
+            const player = embed.querySelector(".player");
             player.appendChild(iframe);
-            embed.removeEventListener("click");
+        }, { once: true });
+
+        // Keyboard support: the embed acts as a button
+        embed.addEventListener('keydown', (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                embed.click();
+            }
         });
     }
 });

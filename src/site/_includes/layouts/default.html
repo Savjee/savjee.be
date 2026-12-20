@@ -59,7 +59,8 @@
     <meta property="fb:app_id" content="805673586165209">
 
     {% comment %} Color of topbar on mobile {% endcomment %}
-    <meta name="theme-color" content="#1E2546"/>
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0B0F1C" media="(prefers-color-scheme: dark)">
 
 
     <link rel="canonical" href="{% baseUrl %}{{ page.url | replace:"index.html",""}}">
@@ -75,112 +76,115 @@
     <meta name="generator" content="{{ eleventy.generator }}">
 </head>
 
-<body class="border-t-4 md:border-t-2 border-savjeered dark:border-savjeered-darkmode dark:bg-savjeeblack">
+<body class="min-h-screen flex flex-col border-t-[3px] border-accent">
 
-<header class="py-6 border-b border-savjeelightgrey dark:border-savjeeblue">
-    <div class="containerX flex flex-1 grow flex-col md:flex-row mx-auto md:max-w-5xl md:items-center">
-        <!-- Container for the logo + Menu button for mobile -->
-        <div class="flex flex-row w-full items-center -ml-3">
-            <a href="/">
-                <img alt="Savjee Logo" src="/assets/img/logo-rounded.svg" width="70" height="70">
-            </a>
-            <a href="/" title="Simply Explained" rel="home" class="text-savjeeblue dark:text-savjeewhite no-underline font-medium ml-2 flex-1 grow">
-                Simply<br>Explained
-            </a>
-            <div class="md:hidden">
-                <button class="secondary text-sm" id="toggle-navigation">Menu</button>
-            </div>
-        </div>
-        <nav class="hidden md:block">
-            <ul class="flex flex-col mt-6 gap-5 md:text-center md:my-0 md:flex-row md:gap-10 md:justify-end">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 btn-primary btn-sm">Skip to content</a>
+
+{% assign navItems = "Videos,Newsletter,Blog,Trivia,Courses" | split: "," %}
+
+<header class="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md supports-[backdrop-filter]:bg-bg/75">
+    <div class="containerX flex h-16 lg:h-[4.5rem] items-center gap-4">
+        <a href="/" rel="home" title="Simply Explained" class="flex items-center gap-2.5 no-underline text-heading shrink-0 -ml-1">
+            <picture>
+                <source srcset="/assets/img/logo2-dark.svg" media="(prefers-color-scheme: dark)">
+                <img alt="" src="/assets/img/logo2.svg" width="29" height="34" class="w-[29px] h-[34px]">
+            </picture>
+            <span class="text-[1.05rem] font-extrabold tracking-tight leading-none">Simply Explained</span>
+        </a>
+
+        <nav id="main-navigation" aria-label="Main" class="hidden lg:flex flex-1 justify-end">
+            <ul class="flex items-center gap-1">
+                {% for item in navItems %}
+                {% assign itemUrl = item | downcase | prepend: "/" | append: "/" %}
                 <li>
-                    <a href="/videos/" class="text-savjeered dark:text-savjeered-darkmode font-bold no-underline {% if page.url contains "/videos/" -%}active{%endif%}">
-                        Videos
-                    </a>
+                    <a href="{{ itemUrl }}" class="nav-link {% if page.url contains itemUrl %}active{% endif %}" {% if page.url contains itemUrl %}aria-current="page"{% endif %}>{{ item }}</a>
                 </li>
-                <li>
-                    <a href="/newsletter/" class="text-savjeered dark:text-savjeered-darkmode font-bold no-underline {% if page.url contains "/newsletter/" -%}active{%endif%}">
-                        Newsletter
-                    </a>
-                </li>
-                <li>
-                    <a href="/blog/" class="text-savjeered dark:text-savjeered-darkmode font-bold no-underline {% if page.url contains "/blog/" -%}active{%endif%}">
-                        Blog
-                    </a>
-                </li>
-                <li>
-                    <a href="/trivia/" class="text-savjeered dark:text-savjeered-darkmode font-bold no-underline {% if page.url contains "/trivia/" -%}active{%endif%}">
-                        Trivia
-                    </a>
-                </li>
-                <li>
-                    <a href="/courses/" class="text-savjeered dark:text-savjeered-darkmode font-bold no-underline {% if page.url contains "/courses/" -%}active{%endif%}">
-                        Courses
-                    </a>
-                </li>
+                {% endfor %}
             </ul>
         </nav>
+
+        <a href="/newsletter/" class="hidden lg:inline-flex btn-primary btn-sm">Subscribe</a>
+
+        <button type="button" id="toggle-navigation" class="lg:hidden ml-auto inline-flex items-center justify-center w-10 h-10 rounded-lg border border-line text-ink hover:bg-surface" aria-controls="mobile-navigation" aria-expanded="false" aria-label="Open menu">
+            <svg data-icon="open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg data-icon="close" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
     </div>
+
+    <nav id="mobile-navigation" aria-label="Main" class="hidden lg:hidden border-t border-line bg-bg">
+        <ul class="containerX py-3 flex flex-col">
+            {% for item in navItems %}
+            {% assign itemUrl = item | downcase | prepend: "/" | append: "/" %}
+            <li>
+                <a href="{{ itemUrl }}" class="flex items-center justify-between py-3 text-lg font-semibold no-underline border-b border-line last:border-0 {% if page.url contains itemUrl %}text-accent-strong{% else %}text-ink{% endif %}" {% if page.url contains itemUrl %}aria-current="page"{% endif %}>
+                    {{ item }}
+                    <span aria-hidden="true" class="text-muted">&rarr;</span>
+                </a>
+            </li>
+            {% endfor %}
+            <li class="pt-4 pb-2">
+                <a href="/newsletter/" class="btn-primary w-full">Subscribe to the newsletter</a>
+            </li>
+        </ul>
+    </nav>
 </header>
 
+<main id="main" class="flex-1">
 {{ content }}
+</main>
 
-<footer class="mt-20 border-t border-savjeelightgrey dark:border-savjeeblue text-sm py-10">
-    <div class="containerX text-center md:text-left">
-        <div class="flex flex-col gap-8 items-center md:flex-row">
-            <div class="mx-auto flex flex-row items-center">
-                <a href="/">
-                    <img alt="Simply Explained Logo" src="/assets/img/logo-rounded.svg" width="40" height="40">
+<footer class="mt-24 border-t border-line bg-surface">
+    <div class="containerX py-14">
+        <div class="grid gap-10 md:grid-cols-12">
+            <div class="md:col-span-5">
+                <a href="/" rel="home" class="inline-flex items-center gap-2.5 no-underline text-heading">
+                    <picture>
+                        <source srcset="/assets/img/logo2-dark.svg" media="(prefers-color-scheme: dark)">
+                        <img alt="" src="/assets/img/logo2.svg" width="27" height="32" loading="lazy">
+                    </picture>
+                    <span class="text-lg font-extrabold tracking-tight">Simply Explained</span>
                 </a>
-        
-                <div class="text-sm text-left ml-2">
-                    <a href="/" title="Simply Explained" rel="home" class="text-savjeeblue dark:text-savjeewhite text-left no-underline font-medium">
-                        Simply<br>Explained
-                    </a>
-                </div>
-            </div>
-            <div class="flex-1 text-center">
-                <p>
-                    <a href="/videos/" class="no-underline text-sm pr-8">Videos</a>
-                    <a href="/newsletter/" class="no-underline text-sm pr-8">Newsletter</a>
-                    <a href="/blog/" class="no-underline text-sm pr-8">Blog</a>
-                    <a href="/trivia/" class="no-underline text-sm pr-8">Trivia</a>
-                    <a href="/courses/" class="no-underline text-sm">Courses</a>
+                <p class="mt-4 max-w-sm text-sm text-muted leading-relaxed">
+                    Taking complicated topics and explaining them in a simple and straightforward way.
                 </p>
             </div>
-            <div>
-                <p class="mb-2 uppercase font-semibold text-sm text-savjeeblue dark:text-savjeewhite">Follow me</p>
-                <div class="flex gap-8 md:gap-4 items-center">
-                    <a href="https://www.youtube.com/@simplyexplained" rel="noopener" target="_blank" title="Visit Simply Explained on YouTube" aria-label="Visit Simply Explained on YouTube">
+
+            <div class="md:col-span-3">
+                <p class="text-xs font-bold uppercase tracking-[0.14em] text-heading">Explore</p>
+                <ul class="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
+                    {% for item in navItems %}
+                    {% assign itemUrl = item | downcase | prepend: "/" | append: "/" %}
+                    <li><a href="{{ itemUrl }}" class="link-plain text-muted">{{ item }}</a></li>
+                    {% endfor %}
+                    <li><a href="/atom.xml" class="link-plain text-muted">RSS feed</a></li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-4 md:text-right">
+                <p class="text-xs font-bold uppercase tracking-[0.14em] text-heading">Follow me</p>
+                <div class="mt-4 flex gap-2 md:justify-end">
+                    {% assign socialClass = "inline-flex items-center justify-center w-10 h-10 rounded-full bg-raised ring-1 ring-line text-muted hover:text-accent-strong hover:ring-accent/40 transition" %}
+                    <a href="https://www.youtube.com/@simplyexplained" rel="noopener" target="_blank" class="{{ socialClass }}" title="Simply Explained on YouTube" aria-label="Visit Simply Explained on YouTube">
                         {% render "icons/youtube.html" %}
                     </a>
-                    <a href="https://twitter.com/Savjee/" rel="noopener" target="_blank" title="Visiit Simply Explained on Twitter" aria-label="Visit Simply Explained on Twitter">
+                    <a href="https://twitter.com/Savjee/" rel="noopener" target="_blank" class="{{ socialClass }}" title="Simply Explained on X" aria-label="Visit Simply Explained on X">
                         {% render "icons/twitter.html" %}
                     </a>
-                    <a rel="me" href="https://mastodon.world/@simplyexplained" target="_blank" title="Visit Simply Explained on Mastodon" aria-label="Visit Simply Explained on Mastodon">
+                    <a rel="me noopener" href="https://mastodon.world/@simplyexplained" target="_blank" class="{{ socialClass }}" title="Simply Explained on Mastodon" aria-label="Visit Simply Explained on Mastodon">
                         {% render "icons/mastodon.html" %}
                     </a>
-                    <a href="https://www.instagram.com/simplyexplained_com/" rel="noopener" target="_blank" title="Visit Simply Explained on Instagram" aria-label="Visit Simply Explained on Instagram">
+                    <a href="https://www.instagram.com/simplyexplained_com/" rel="noopener" target="_blank" class="{{ socialClass }}" title="Simply Explained on Instagram" aria-label="Visit Simply Explained on Instagram">
                         {% render "icons/instagram.html" %}
                     </a>
-                    <a href="https://www.tiktok.com/@simplyexplained_com" rel="noopener" target="_blank" title="Visit Simply Explained on TikTok" aria-label="Visit Simply Explained on TikTok">
+                    <a href="https://www.tiktok.com/@simplyexplained_com" rel="noopener" target="_blank" class="{{ socialClass }}" title="Simply Explained on TikTok" aria-label="Visit Simply Explained on TikTok">
                         {% render "icons/tiktok.html" %}
                     </a>
-                    
-                    {% comment %}
-                    <a href="https://github.com/Savjee" rel="noopener" target="_blank" title="Visit Simply Explained on GitHub" aria-label="Visit Simply Explained on GitHub">
-                        {% render "icons/github.html" %}
-                    </a>
-                    <a href="/atom.xml" rel="noopener" target="_blank" title="Open the Simply Explained RSS feed" aria-label="Open the Simply Explained RSS feed">
-                        {% render "icons/rss.html" %}
-                    </a>
-                    {% endcomment %}
                 </div>
             </div>
         </div>
 
-        <div>
-            <p class="pt-6 text-sm text-savjeelightgrey3">Copyright 2011-{{ "now" | date: "%Y" }}, Xavier Decuyper. All rights reserved.</p>
+        <div class="mt-12 pt-6 border-t border-line text-xs text-muted">
+            Copyright 2011-{{ "now" | date: "%Y" }}, Xavier Decuyper. All rights reserved.
         </div>
     </div>
 </footer>

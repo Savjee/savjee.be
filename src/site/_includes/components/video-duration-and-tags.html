@@ -1,5 +1,3 @@
 {% if duration %}
-    {{ duration | divided_by: 60 | floor }} mins {% if video.data.tags %}|{% endif %} 
+    <span class="tabular-nums">{{ duration | divided_by: 60 | floor }} min</span>
 {% endif %}
-
-{% render "components/tags.html", tags: video.data.tags %}

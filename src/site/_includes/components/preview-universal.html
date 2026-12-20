@@ -1,36 +1,39 @@
+{% comment %} Horizontal list row (blog, videos archive, tag pages). Params: item {% endcomment %}
 {% assign thumbnailUrl = item | getThumbnailUrl %}
+{% assign isVideo = item.url | startsWith: "/videos/" %}
+{% assign itemTitle = item | getTitle %}
 
-<div class="md:flex md:gap-8 items-center">
-
-  {% if thumbnailUrl %}
-    <div class="w-full pb-4 md:pb-0 md:max-w-320 relative">
-        {% if item.url | startsWith: "/videos/" %}
-          <a href="{{item.url}}">
-            <div class="absolute left-0 right-0 mx-auto top-1/2 -translate-y-1/2 justify-center flex">
-                <div class="play-button w-14 h-14"></div>
+<article class="group relative grid gap-5 md:grid-cols-[18rem_1fr] md:gap-8 md:items-center">
+    <div>
+        {% if isVideo %}
+            {% render "components/youtube-thumbnail.html", video: item %}
+        {% elsif thumbnailUrl %}
+            <div class="media">
+            {% xd_img %}
+                <img src="{{thumbnailUrl}}" loading="lazy" {{thumbnailUrl | htmlImageSize }} alt="Thumbnail for post '{{ item.data.title }}'" />
+            {% endxd_img %}
             </div>
-          </a>
+        {% else %}
+            {% render "components/thumbnail-fallback.html", seed: item.fileSlug %}
         {% endif %}
-        <a href="{{item.url}}">
-          {% xd_img %}
-              <img src="{{thumbnailUrl}}" class="w-full" loading="lazy" {{thumbnailUrl | htmlImageSize }} alt="Thumbnail for post '{{ item.data.title }}'" /> 
-          {% endxd_img %}
-        </a>
     </div>
-  {% endif %}
 
-  <div>
-      <div class="text-xl">
-          <a href="{{item.url}}" class="no-underline hover:underline">{{ item | getTitle }}</a>
-      </div>
+    <div>
+        <div class="meta flex flex-wrap items-center gap-x-2">
+            {% if item.date %}<time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%B %-d, %Y" }}</time>{% endif %}
+            {% if isVideo and item.data.duration %}<span aria-hidden="true">&middot;</span><span>{{ item.data.duration | divided_by: 60 | floor }} min video</span>{% endif %}
+        </div>
 
-      <div class="py-3 prose dark:prose-dark">
-        {{ item.content |  md | strip_html | truncate: 200 }}
-      </div>
+        <h2 class="mt-1.5 text-xl md:text-2xl font-bold leading-snug tracking-tight text-heading">
+            <a href="{{item.url}}" class="link-plain stretched-link">{{ itemTitle }}</a>
+        </h2>
 
-      <div class="text-base text-savjeelightgrey3">
-          {% render "components/video-duration-and-tags.html", video: item %}
-      </div>        
-  </div>
+        <p class="mt-2 leading-relaxed text-muted line-clamp-3">
+            {{ item.content | md | strip_html | truncate: 200 }}
+        </p>
 
-</div>
+        <div class="mt-3">
+            {% render "components/tags.html", tags: item.data.tags, limit: 4 %}
+        </div>
+    </div>
+</article>

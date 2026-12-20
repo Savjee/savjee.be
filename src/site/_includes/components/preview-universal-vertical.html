@@ -1,33 +1,42 @@
-<div class="">
-  {% assign thumbnail = item | getThumbnailUrl %}
+{% comment %}
+  Grid card. Params: item, duration (optional), showExcerpt (optional), eyebrow (optional)
+{% endcomment %}
+{% assign thumbnail = item | getThumbnailUrl %}
+{% assign itemTitle = item | getTitle %}
+{% assign isVideo = item.url | startsWith: "/videos/" %}
 
-  {% if thumbnail != null %}
-  <div class="w-full pb-2">
-      <a href="{{ item.url }}">
-        {% if item.url | startsWith: "/videos/" %}
-            {% render "components/youtube-thumbnail.html", video: item %} 
-        {% else %}
+<article class="card group">
+    <div class="mb-4">
+        {% if isVideo %}
+            {% render "components/youtube-thumbnail.html", video: item %}
+        {% elsif thumbnail != null %}
+            <div class="media">
             {% xd_img %}
-                <img src="{{ thumbnail }}" class="w-full" loading="lazy" {{thumbnail | htmlImageSize }} alt="Thumbnail for '{{ item | getTitle }}'" /> 
+                <img src="{{ thumbnail }}" loading="lazy" {{thumbnail | htmlImageSize }} alt="Thumbnail for '{{ itemTitle }}'" />
             {% endxd_img %}
-        {% endif %}
-      </a>
-  </div>
-  {% endif %}
-  <div>
-      <p class="">
-          <a href="{{ item.url }}" class="no-underline">
-            <div class="truncate text-savjeered">
-                {{ item | getTitle }}
             </div>
-        </a>
-      </p>
-      <div class="text-sm text-savjeelightgrey3 pt-1">
-        {% if duration %}
-            {% render "components/video-duration-and-tags.html", duration: duration, video: item %}
         {% else %}
-            {% render "components/tags.html", tags: item.data.tags %}
+            {% render "components/thumbnail-fallback.html", seed: item.fileSlug %}
         {% endif %}
-      </div>
-  </div>
-</div>
+    </div>
+
+    {% if eyebrow %}<p class="eyebrow mb-2">{{ eyebrow }}</p>{% endif %}
+    {% if duration == nil and item.date and isVideo == false %}
+        <p class="meta mb-1.5"><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %-d, %Y" }}</time></p>
+    {% endif %}
+
+    <h3 class="text-lg font-bold leading-snug tracking-tight text-heading line-clamp-2">
+        <a href="{{ item.url }}" class="link-plain stretched-link" {% if itemTitle.size > 60 %}title="{{ itemTitle | escape }}"{% endif %}>{{ itemTitle }}</a>
+    </h3>
+
+    {% if showExcerpt %}
+    <p class="mt-2 text-[0.95rem] leading-relaxed text-muted line-clamp-3">{{ item.content | md | strip_html | truncate: 180 }}</p>
+    {% endif %}
+
+    <div class="mt-auto pt-3 flex flex-wrap items-center gap-x-3 gap-y-2 meta">
+        {% if duration and isVideo == false %}
+            <span class="tabular-nums">{{ duration | divided_by: 60 | floor }} min</span>
+        {% endif %}
+        {% render "components/tags.html", tags: item.data.tags, limit: 2 %}
+    </div>
+</article>

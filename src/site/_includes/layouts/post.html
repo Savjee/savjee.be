@@ -1,73 +1,98 @@
 ---
-layout: narrow 
+layout: default
 ---
 
-<article class="containerX relative prose dark:prose-dark max-w-none">
-    <h1>
-        {{ title }}
-    </h1>
+{% if page.url contains "/trivia/" %}
+    {% assign sectionName = "Trivia" %}{% assign sectionUrl = "/trivia/" %}
+{% else %}
+    {% assign sectionName = "Blog" %}{% assign sectionUrl = "/blog/" %}
+{% endif %}
+{% assign minutes = content | readingTime %}
 
-    {% comment %}
-    TODO: re-enable
-    {% if toc_enabled == true %}
-        <aside class="toc">
-            <h1>Contents</h1>
-            {{ content | toc }}
+<div class="containerX">
+    <header class="mx-auto max-w-prose pt-10 md:pt-16 pb-8 md:pb-10">
+        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <a href="{{ sectionUrl }}" class="eyebrow no-underline hover:underline">{{ sectionName }}</a>
+            {% if tags and tags.size > 0 %}
+                <span class="hidden sm:inline text-line" aria-hidden="true">/</span>
+                {% render "components/tags.html", tags: tags, limit: 3 %}
+            {% endif %}
+        </nav>
+
+        <h1 class="mt-4 text-[2.1rem] leading-[1.1] md:text-5xl md:leading-[1.08] font-extrabold tracking-tightest text-heading text-balance">
+            {{ title }}
+        </h1>
+
+        <div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 meta">
+            <span class="inline-flex w-full sm:w-auto items-center gap-2 font-semibold text-ink">
+                {% xd_img %}<img src="/assets/img/avatar.jpg" alt="" width="28" height="28" class="w-7 h-7 rounded-full">{% endxd_img %}
+                Xavier Decuyper
+            </span>
+            <span class="hidden sm:inline" aria-hidden="true">&middot;</span>
+            {% if date_updated %}
+                <span>Updated <time datetime='{{ date_updated | date: "%Y-%m-%dT00:00:00+01:00" }}'>{{ date_updated | date: "%B %-d, %Y" }}</time></span>
+            {% else %}
+                <time datetime='{{ page.date | date: "%Y-%m-%dT00:00:00+01:00" }}'>{{ page.date | date: "%B %-d, %Y" }}</time>
+            {% endif %}
+            <span aria-hidden="true">&middot;</span>
+            <span>{{ minutes }} min read</span>
+        </div>
+    </header>
+
+    <div class="relative mx-auto max-w-prose">
+        <aside class="hidden lg:block absolute -left-20 top-0 bottom-0" aria-label="Share this article">
+            <div>
+                {% render "components/share-buttons-vertical.html", page: page, title: title, vertical: true %}
+            </div>
         </aside>
-    {% endif %}
-    {% endcomment %}
 
-    <div class="md:absolute md:-left-16">
-        {% render "components/share-buttons-vertical.html", page: page, title: title %}
+        <article class="prose dark:prose-dark max-w-none">
+            {{ content }}
+        </article>
+
+        <div class="mt-12 flex flex-col gap-6 border-t border-line pt-8">
+            {% render "components/share-buttons-vertical.html", page: page, title: title %}
+
+            <div class="flex items-center gap-4 rounded-2xl bg-surface p-5">
+                <div class="shrink-0">
+                    {% xd_img %}<img src="/assets/img/avatar.jpg" alt="" width="56" height="56" loading="lazy" class="w-14 h-14 rounded-full ring-2 ring-bg">{% endxd_img %}
+                </div>
+                <div>
+                    <p class="font-bold text-heading">Written by Xavier Decuyper</p>
+                    <p class="text-sm text-muted">Developer &amp; YouTuber. I love taking complicated topics and explaining them in plain-English.</p>
+                </div>
+            </div>
+        </div>
     </div>
 
-    {{ content }}
-</article>
+    {% assign related_posts = collections.all | getRelated: tags, page.inputPath %}
+    {% assign related_posts_with_thumb = '' | split: '' %}
+    {% for post in related_posts %}
+        {% assign thumbnailUrl = post | getThumbnailUrl %}
+        {% if thumbnailUrl %}
+            {% assign related_posts_with_thumb = related_posts_with_thumb | concat: post %}
+        {% endif %}
+    {% endfor %}
+    {% if related_posts_with_thumb.size > 0 %}
+    <section class="mx-auto max-w-5xl mt-20" aria-labelledby="related-title">
+        <h2 id="related-title" class="section-title mb-8">You May Also Enjoy</h2>
 
-
-<div class="text-sm text-savjeelightgrey3 py-10 text-center">
-    {% if date_updated %}
-        Updated on
-        <time class='date' datetime='{{ date_updated | date: "%Y-%m-%dT00:00:00+01:00" }}'>{{ date_updated | date: "%B %d, %Y" }}</time>
-    {% else %}
-        Posted on
-        <time class='date' datetime='{{ page.date | date: "%Y-%m-%dT00:00:00+01:00" }}'>{{ page.date | date: "%B %d, %Y" }}</time>
-    {% endif %}
-</div>
-
-{% assign related_posts = collections.all | getRelated: tags, page.inputPath %}
-{% assign related_posts_with_thumb = '' | split: '' %}
-{% for post in related_posts %}
-    {% assign thumbnailUrl = post | getThumbnailUrl %}
-    {% if thumbnailUrl %}
-        {% assign related_posts_with_thumb = related_posts_with_thumb | concat: post %}
-    {% endif %}
-{% endfor %}
-{% if related_posts_with_thumb.size > 0 %}
-	<div class="my-6 containerX">
-		<p class="text-4xl font-bold pb-5 text-savjeeblack dark:text-savjeewhite">You May Also Enjoy</p>
-       
-        <div class="grid grid-cols-2 gap-8">
-            {% comment %} Make sure we only show related items that have a thumbnail! {% endcomment %}
-            {% assign shownItems = 0 %}
-            {% for post in related_posts_with_thumb %}
-                {% if shownItems == 2 %}
-                    {% break %}
-                {% endif %}
-                {% assign shownItems = shownItems | plus: 1 %}
-                <div>
-                    {% render "components/preview-universal-vertical.html", item: post %} 
-                </div>
+        <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {% for post in related_posts_with_thumb limit: 3 %}
+                <div class="{% if forloop.index == 3 %}sm:max-lg:hidden{% endif %}">{% render "components/preview-universal-vertical.html", item: post %}</div>
             {% endfor %}
         </div>
-	</div>
-{% endif %}
+    </section>
+    {% endif %}
 
-<div class="my-12">
-    {% render "components/newsletter-box.html", turnstileSitekey: turnstile.sitekey %}
+    <div class="mx-auto max-w-5xl mt-20">
+        {% render "components/newsletter-box.html", turnstileSitekey: turnstile.sitekey %}
+    </div>
+
+    <div class="mx-auto max-w-prose">
+        {% render "components/disqus-comments.html" %}
+    </div>
 </div>
-
-{% render "components/disqus-comments.html" %}
 
 <script type="application/ld+json">
 [

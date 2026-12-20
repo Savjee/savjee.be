@@ -2,20 +2,22 @@
 layout: page 
 title: Blog
 quote: Overview of blog posts
+eyebrow: Blog
+intro: My blog posts are in-depth and technical.
 pagination:
   data: collections.posts
   size: 15
   alias: posts
 ---
 
-<div>
+<div class="flex flex-col divide-y divide-line">
     {% for post in posts %}
-        <div class="mb-8 pb-8 border-b border-savjeelightgrey">
+        <div class="py-8 first:pt-0">
             {% render "components/preview-universal.html", item: post %}
         </div>
     {% endfor %}
+</div>
 
-    <div class="mt-20">
-        {% render "components/paginator.html", pagination: pagination %} 
-    </div>
+<div class="mt-12">
+    {% render "components/paginator.html", pagination: pagination %}
 </div>

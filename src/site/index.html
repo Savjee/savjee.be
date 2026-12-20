@@ -5,44 +5,100 @@ wider: true
 quote: "Taking complicated topics and explaining them in a simple and straightforward way. That's what Simply Explained is all about. My blog posts are in-depth and technical while my videos are simple & in plain English."
 ---
 
-<div class="w-full bg-cover bg-no-repeat bg-center pt-10 text-center md:text-left bg-home-banner">
-    <div class="flex flex-col md:flex-row containerX items-center">
-        <div class="flex order-2 md:order-none justify-center w-3/4">
-            <img src="/assets/img/me.png" alt="Photo of Xavier, the founder of Simply Explained" class="w-auto pt-10 md:pt-0 max-h-[300px] md:max-h-[500px]" {{ "/assets/img/me.png" | htmlImageSize }}>
+{% comment %} ------------------------------ Hero ------------------------------ {% endcomment %}
+<div class="containerX pt-4 md:pt-8">
+    <section class="relative overflow-hidden rounded-3xl bg-navy-900 text-white ring-1 ring-white/5">
+        {% comment %} Decorative background: brand glow + dot grid {% endcomment %}
+        <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+            <div class="absolute -top-40 right-[-10%] h-[36rem] w-[36rem] rounded-full bg-accent/25 blur-[120px]"></div>
+            <div class="absolute -bottom-48 -left-24 h-[30rem] w-[30rem] rounded-full bg-[#2E3A66]/70 blur-[100px]"></div>
+            <svg class="absolute inset-0 h-full w-full opacity-[0.07]"><defs><pattern id="hero-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#fff"/></pattern></defs><rect width="100%" height="100%" fill="url(#hero-dots)"/></svg>
         </div>
-        <div class="order-1 md:order-none  max-w-full">
-            <div class="grow">
-    
-            </div>
-            <div class="mx-auto max-w-5xl flex justify-end items-center">
-                <div class="w-96 right-0">
-                    <p class="uppercase">Hi there</p>
-                    <p class="font-extrabold text-6xl text-savjeeblue">I'm Xavier.</p>
-                    <p class="font-medium text-xl pt-2 text-savjeeblue">Developer &amp; YouTuber.</p>
-                    <p class="text-savjeeblack pt-6">I love taking complicated topics and explaining them in plain-English.</p>
-                    <a href="/videos/" class="inline-block text-savjeewhite hover:text-savjeered bg-savjeered hover:bg-savjeewhite border-2 border-savjeered rounded-md py-4 px-8 no-underline mt-8">Checkout my videos</a>
+
+        <div class="relative grid items-end gap-6 md:grid-cols-[1.15fr_1fr] md:gap-4">
+            <div class="px-6 pt-12 pb-4 sm:px-10 md:pl-14 md:pr-0 md:py-20 lg:py-24 self-center">
+                <p class="text-lg md:text-xl font-medium text-white/60">Hi there</p>
+                <h1 class="mt-1 text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tightest leading-[0.95] text-white">
+                    I'm Xavier.
+                </h1>
+                <p class="mt-4 text-xl md:text-2xl font-semibold text-white/90">Developer &amp; YouTuber.</p>
+                <p class="mt-4 max-w-md text-lg leading-relaxed text-white/70">I love taking complicated topics and explaining them in plain-English.</p>
+
+                <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+                    <a href="/videos/" class="btn-primary">Check out my videos</a>
+                    <a href="/newsletter/" class="btn-ghost-light">Join the newsletter</a>
                 </div>
             </div>
+
+            <div class="relative flex justify-center md:justify-end md:pr-10">
+                <div class="pointer-events-none absolute bottom-0 left-1/2 h-[80%] w-[80%] -translate-x-1/2 rounded-full bg-gradient-to-t from-accent/30 to-transparent blur-2xl md:left-auto md:right-10 md:translate-x-0" aria-hidden="true"></div>
+                {% xd_img %}
+                    <img src="/assets/img/me.png" alt="Photo of Xavier, the founder of Simply Explained" class="relative w-auto max-h-[280px] sm:max-h-[340px] md:max-h-[460px] drop-shadow-2xl" {{ "/assets/img/me.png" | htmlImageSize }}>
+                {% endxd_img %}
+            </div>
+        </div>
+    </section>
+</div>
+
+{% comment %} ------------------------------ Latest ------------------------------ {% endcomment %}
+<section class="containerX mt-16 md:mt-20" aria-label="Latest content">
+    {% render "components/latest-content.html", collections: collections %}
+</section>
+
+{% comment %} ------------------------------ Recent posts ------------------------------ {% endcomment %}
+{% assign recentPosts = collections.posts | getFeatureable %}
+<section class="containerX mt-20 md:mt-24" aria-labelledby="recent-posts">
+    <div class="mb-8 flex items-end justify-between gap-4">
+        <div>
+            <p class="eyebrow">Blog</p>
+            <h2 id="recent-posts" class="section-title mt-2">Recent posts</h2>
+        </div>
+        <a href="/blog/" class="link-arrow text-sm">All posts &rarr;</a>
+    </div>
+    <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {% for post in recentPosts offset: 1 limit: 3 %}
+            <div class="{% if forloop.index == 3 %}sm:max-lg:hidden{% endif %}">{% render "components/preview-universal-vertical.html", item: post, showExcerpt: true %}</div>
+        {% endfor %}
+    </div>
+</section>
+
+{% comment %} ------------------------------ Recent videos ------------------------------ {% endcomment %}
+{% assign recentVideos = collections.videos | getFeatureable %}
+<section class="mt-20 md:mt-24 border-y border-line bg-surface py-16 md:py-20" aria-labelledby="recent-videos">
+    <div class="containerX">
+        <div class="mb-8 flex items-end justify-between gap-4">
+            <div>
+                <p class="eyebrow">Videos</p>
+                <h2 id="recent-videos" class="section-title mt-2">Recent videos</h2>
+            </div>
+            <a href="/videos/" class="link-arrow text-sm">All videos &rarr;</a>
+        </div>
+        <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {% for vid in recentVideos offset: 1 limit: 3 %}
+                <div class="{% if forloop.index == 3 %}sm:max-lg:hidden{% endif %}">{% render "components/preview-universal-vertical.html", item: vid, duration: vid.data.duration %}</div>
+            {% endfor %}
         </div>
     </div>
-</div>
+</section>
 
-<div class="containerX mt-16">
-    {% render "components/latest-content.html", collections: collections %}
-</div>
-
-<div class="bg-savjeelightgrey5 dark:bg-savjeeblack mt-20 py-20">
-    <div class="containerX">
-        <div class="text-center">
-            <h2 class="pt-0 text-5xl font-extrabold text-savjeeblue dark:text-savjeewhite">About me</h2>
-            <p class="max-w-2xl mx-auto mt-6 prose dark:prose-dark font-medium">
-                By looking at this website and my content you probably think that I'm a developer and a passionate geek. Spot on! 
-                Here are some facts that you probably don't know about me: I'm 30 years old and I live in a country that is so tiny you might not even spot it on a map!
-            </p>
+{% comment %} ------------------------------ About ------------------------------ {% endcomment %}
+<section class="containerX mt-20 md:mt-28" aria-labelledby="about-me">
+    <div class="grid gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-16 md:items-center">
+        <div class="relative">
+            <div class="pointer-events-none absolute -inset-3 rounded-[1.75rem] bg-gradient-to-br from-accent/20 via-transparent to-navy/20 blur-xl" aria-hidden="true"></div>
+            {% xd_img %}
+                <img src="/assets/img/about-me-2.jpg" alt="Photo of Xavier Decuyper giving a presentation" class="relative w-full rounded-2xl ring-1 ring-line shadow-card-hover" {{ "/assets/img/about-me-2.jpg" | htmlImageSize }} loading="lazy">
+            {% endxd_img %}
         </div>
 
-        <div class="flex flex-col md:flex-row md:mt-16 gap-4 md:gap-32 items-center prose dark:prose-dark max-w-none">
-            <div class="order-2 md:order-none">
+        <div>
+            <h2 id="about-me" class="text-4xl md:text-5xl font-extrabold tracking-tightest text-heading">About me</h2>
+            <p class="mt-5 text-lg md:text-xl leading-relaxed text-ink font-medium">
+                By looking at this website and my content you probably think that I'm a developer and a passionate geek. Spot on!
+                Here's something you probably don't know about me: I live in a country that is so tiny you might not even spot it on a map!
+            </p>
+
+            <div class="prose dark:prose-dark mt-6">
                 <p>Besides this blog, I also have <a href="https://www.youtube.com/channel/UCnxrdFPXJMeHru_b4Q_vTPQ">a YouTube channel</a> 
                     and I've created <a href="/courses/">a few e-learning courses</a>. 
                     One of my biggest passions is taking complex topics and simply explaining them. 
@@ -50,20 +106,19 @@ quote: "Taking complicated topics and explaining them in a simple and straightfo
                     It's a messy and unstructured process but when I’m finally done, it gives me satisfaction knowing that I've helped people to understand new topics.
                 </p>
 
-                <p>If you've noticed things are a little quieter around here lately, that's because I'm CTO of <a href="https://think-tank.io" rel="noopener" target="_blank">ThinkTank</a> and it takes up nearly all of my time. We're building an AI workspace for businesses: you can use any model you like, record your meetings, and it gradually learns your business &ndash; what you do and how you write. And it's all hosted in the EU.</p>
-                    
+
                 <p>But enough about me! Let's talk about you. What is your story? What drives you? What gets you up in the morning? Is it the Simply Explained content or something else?</p>
                     
-                <p>Feel free to reach out to me on Twitter (<a href="https://twitter.com/Savjee">@Savjee</a>) and let me know. I'd love hearing from you!</p>
-            </div>
-            <div class="order-1 md:order-none md:block flex-none max-w-md">
-                {% xd_img %}
-                    <img src="/assets/img/about-me-2.jpg" alt="Photo of Xavier Decuyper giving a presentation" {{ "/assets/img/about-me-2.jpg" | htmlImageSize }} loading="lazy">
-                {% endxd_img %}
+                <p>Feel free to reach out to me on X (<a href="https://twitter.com/Savjee">@Savjee</a>) and let me know. I'd love hearing from you!</p>
             </div>
         </div>
     </div>
-</div>
+</section>
+
+{% comment %} ------------------------------ Newsletter ------------------------------ {% endcomment %}
+<section class="containerX mt-20 md:mt-28">
+    {% render "components/newsletter-box.html", turnstileSitekey: turnstile.sitekey %}
+</section>
 
 {% comment %}*********** Structured data for Google ***********{% endcomment %}
 <script type="application/ld+json">

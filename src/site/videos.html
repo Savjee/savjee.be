@@ -10,40 +10,39 @@ pagination:
 
 {% assign featuredVideos = collections.videos | getFeatureable | slice: 0,6 %}
 
-{% if pagination.pageNumber == 0 %}
-<div class="bg-savjeelightgrey2 dark:bg-savjeeblack py-10 mb-8">
-    <div class="containerX">
-        <h1 class="bigtitle my-0">
-            <a href="{{ page.url }}">{{ title }}</a>
-        </h1>
+<div class="containerX pt-10 md:pt-16">
+    <header class="mb-10 md:mb-14">
+        <p class="eyebrow mb-3">Videos</p>
+        <h1 class="page-title">{{ title }}</h1>
+        <p class="mt-5 max-w-2xl text-lg md:text-xl leading-relaxed text-muted">{{ quote }}</p>
+    </header>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 gap-y-10">
+    {% if pagination.pageNumber == 0 %}
+    <section aria-labelledby="featured-videos">
+        <h2 id="featured-videos" class="sr-only">Featured videos</h2>
+        <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {% for vid in featuredVideos %}
                 {% render "components/preview-universal-vertical.html", item: vid, duration: vid.data.duration %}
             {% endfor %}
         </div>
+    </section>
+
+    <h2 class="section-title mt-20 mb-8">All videos</h2>
+    {% endif %}
+
+    <div class="flex flex-col divide-y divide-line">
+        {% for vid in videos  %}
+            {% if featuredVideos contains vid %}
+                {% continue %}
+            {% endif %}
+
+            <div class="py-8 first:pt-0 more-item">
+                {% render "components/preview-universal.html", item: vid %}
+            </div>
+        {% endfor %}
     </div>
-</div>
-{% else %}
-    <div class="containerX px-4 md:px-0">
-        <h1 class="bigtitle my-0 pt-10 mb-8">
-            <a href="{{ page.url }}">{{ title }}</a>
-        </h1>
+
+    <div class="mt-12">
+        {% render "components/paginator.html", pagination: pagination %}
     </div>
-{% endif %}
-
-<div class="containerX">
-    {% for vid in videos  %}
-        {% if featuredVideos contains vid %}
-            {% continue %}
-        {% endif %}
-
-        <div class="more-item py-5">
-            {% render "components/preview-universal.html", item: vid %}
-        </div>
-    {% endfor %}
-</div>
-
-<div class="mt-20">
-    {% render "components/paginator.html", pagination: pagination %} 
 </div>

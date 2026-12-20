@@ -1,5 +1,8 @@
-{% for tag in tags %}
-    <a href="/tag/{{tag | slugify}}/" class="font-normal text-savjeelightgrey3">
-        {{- tag -}}
-    </a>{% unless forloop.last %},{% endunless %}
-{% endfor %}
+{%- assign tagLimit = limit | default: 3 -%}
+{%- if tags and tags.size > 0 -%}
+<span class="inline-flex flex-wrap gap-1.5 align-middle">
+{%- for tag in tags limit: tagLimit -%}
+    <a href="/tag/{{tag | slugify}}/" class="tag-chip">{{- tag -}}</a>
+{%- endfor -%}
+</span>
+{%- endif -%}

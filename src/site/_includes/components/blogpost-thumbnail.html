@@ -4,6 +4,8 @@
     {% assign thumbnailUrl = post.data.upload_directory | append: "/thumb_master.jpg" %}
 {% endif %}
 
+<div class="media">
 {% xd_img %}
-    <img src="{{thumbnailUrl}}" class="w-full" loading="lazy" {{thumbnailUrl | htmlImageSize }} alt="Thumbnail for post '{{ post.data.title }}'" /> 
+    <img src="{{thumbnailUrl}}" loading="lazy" {{thumbnailUrl | htmlImageSize }} alt="Thumbnail for post '{{ post.data.title }}'" />
 {% endxd_img %}
+</div>

@@ -1,12 +1,15 @@
-<div class="flex items-center justify-center">
-    {% if pagination.href.previous %}
+{% if pagination.href.previous or pagination.href.next %}
+<nav class="flex items-center justify-between gap-4 border-t border-line pt-8" aria-label="Pagination">
     <div>
-        <a href="{{ pagination.href.previous }}">Previous page</a>
+        {% if pagination.href.previous %}
+        <a href="{{ pagination.href.previous }}" class="btn-secondary" rel="prev">&larr; Newer</a>
+        {% endif %}
     </div>
-    {% endif %}
-    {% if pagination.href.next %}
-    <div class="{% if pagination.href.previous %}pl-6 ml-6 border-l border-savjeelightgrey4{% endif%}">
-        <a href="{{ pagination.href.next }}">Next page</a>
+    <p class="meta">Page {{ pagination.pageNumber | plus: 1 }} of {{ pagination.hrefs | size }}</p>
+    <div>
+        {% if pagination.href.next %}
+        <a href="{{ pagination.href.next }}" class="btn-secondary" rel="next">Older &rarr;</a>
+        {% endif %}
     </div>
-    {% endif %}
-</div>
+</nav>
+{% endif %}

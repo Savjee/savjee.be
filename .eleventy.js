@@ -25,7 +25,7 @@ module.exports = function (config) {
     [
         "getVideosInSeries", "getFeatureable", "indexOf", "getRelated",
         "htmlImageSize", "groupByYear", "startsWith", "filterArrayStartsWith",
-        "getThumbnailUrl", "getTitle"
+        "getThumbnailUrl", "getTitle", "readingTime"
     ].forEach((filterName) => {
         config.addLiquidFilter(filterName, 
             require('./src/utils/filters/' + filterName));

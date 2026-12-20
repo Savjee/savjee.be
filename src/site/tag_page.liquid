@@ -2,6 +2,7 @@
 layout: page
 eleventyComputed:
   title: Tagged "{{ tag }}"
+eyebrow: Tag
 pagination:
   data: collections.tags 
   size: 1
@@ -12,9 +13,11 @@ permalink: /tag/{{ tag | slugify }}/
 
 {% assign taglist = collections[tag] | sort: "date" | reverse %}
 
-<div>
+<p class="-mt-6 mb-10 meta">{{ taglist | size }} {% if taglist.size == 1 %}item{% else %}items{% endif %}</p>
+
+<div class="flex flex-col divide-y divide-line">
 {% for post in taglist | reverse %}
-  <div class="my-8 pb-8 border-b border-savjeelightgrey4 last:border-none">
+  <div class="py-8 first:pt-0">
     {% render "components/preview-universal.html", item: post %}
   </div>
 {% endfor %}

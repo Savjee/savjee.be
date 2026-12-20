@@ -4,128 +4,244 @@
 @tailwind base;
 
 @layer base {
-  .containerX{
-    @apply px-4 mx-auto max-w-5xl
+  /* -------------------- Design tokens --------------------
+     RGB channels so Tailwind opacity modifiers work (bg-accent/10).
+     Every text/background pair below passes WCAG AA (4.5:1). */
+  :root {
+    color-scheme: light;
+    --c-bg: 255 255 255;            /* #FFFFFF */
+    --c-surface: 245 246 248;       /* #F5F6F8 subtle sections, code */
+    --c-raised: 255 255 255;        /* cards on top of surface */
+    --c-line: 228 230 235;          /* #E4E6EB hairlines */
+    --c-ink: 20 26 51;              /* #141A33 strongest text */
+    --c-body: 46 52 72;             /* #2E3448 running text */
+    --c-heading: 30 37 70;          /* #1E2546 brand navy */
+    --c-muted: 90 96 114;           /* #5A6072 meta, captions (6.3:1) */
+    --c-accent: 230 38 67;          /* #E62643 brand red: fills, marks */
+    --c-accent-strong: 210 30 59;   /* #D21E3B red for text & buttons (5.3:1) */
+    --c-on-accent: 255 255 255;
+    --c-btn: 210 30 59;             /* #D21E3B button fill (white text 5.3:1) */
+    --c-btn-hover: 184 24 52;       /* #B81834 */
   }
 
-    /* -------------------- Main navigation -------------------- */
-    nav li a{
-      @apply relative
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --c-bg: 11 15 28;             /* #0B0F1C deep navy instead of flat grey */
+      --c-surface: 19 26 44;        /* #131A2C */
+      --c-raised: 26 34 56;         /* #1A2238 */
+      --c-line: 37 45 69;           /* #252D45 */
+      --c-ink: 240 242 247;
+      --c-body: 211 215 226;        /* #D3D7E2 */
+      --c-heading: 255 255 255;
+      --c-muted: 163 169 186;       /* #A3A9BA (8:1) */
+      --c-accent: 255 78 106;       /* #FF4E6A */
+      --c-accent-strong: 255 92 118;/* #FF5C76 (6.4:1) */
+      --c-on-accent: 255 255 255;
+      --c-btn: 210 30 59;           /* keep a deep red so white text stays readable */
+      --c-btn-hover: 230 38 67;
     }
+  }
 
-    nav li a:after{
-      content: '';
-      transition: width .6s cubic-bezier(0.075, 0.82, 0.165, 1);
-      @apply absolute -bottom-2 left-0 h-1 w-0 bg-savjeered dark:bg-savjeered-darkmode
-    }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: 6rem;
+  }
 
-    nav li a:hover:after, 
-    nav li a.active:after{
-      @apply w-5
-    }
+  body {
+    @apply bg-bg text-body;
+  }
 
-    a {
-      @apply text-savjeered dark:text-savjeered-darkmode font-semibold underline;
-    }
+  ::selection {
+    @apply bg-accent/20 text-ink;
+  }
 
-    a:hover{
-      @apply no-underline;
-    }
-    /* ---- For the small underline beneath H1 and main navigation items ---- */
-    h1.bigtitle,
-    h1.bigtitle a{
-      @apply relative text-savjeeblue dark:text-savjeewhite no-underline text-6xl font-bold mb-14
-    }
-    
-    h1.bigtitle a:after{
-      transition: width .6s cubic-bezier(0.075, 0.82, 0.165, 1);
-      content: "";
-      @apply absolute h-2 w-20 left-0 -bottom-3  bg-savjeeblue dark:bg-savjeewhite
-    }
+  h1, h2, h3, h4 {
+    @apply text-heading;
+  }
 
-    button, 
-    button[type=submit],
-    button.secondary:hover{
-      @apply bg-savjeered text-savjeewhite border border-savjeered py-2 px-6 rounded-md font-bold
-    }
+  /* Default links (pages without prose styling). Components override these
+     with utilities. */
+  a {
+    @apply text-accent-strong underline decoration-accent-strong/40 underline-offset-[3px] transition-colors;
+  }
 
-    button.secondary,
-    button:hover, 
-    button[type=submit]:hover {
-      @apply bg-savjeewhite text-savjeered dark:text-savjeered-darkmode border border-savjeered
-    }
+  a:hover {
+    @apply decoration-accent-strong;
+  }
 
-    input, 
-    input[type=text]{
-       @apply border border-savjeelightgrey4 py-2.5 px-4 outline-none dark:text-savjeeblack
-    }
+  /* Visible keyboard focus everywhere, invisible for mouse users. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-bg rounded-md;
+  }
 
-    input:focus, 
-    input:active{
-      @apply border-savjeered outline-none
-    }
+  button {
+    @apply cursor-pointer;
+  }
 
-    article img, article video{
-      @apply mx-auto
-    }
+  input[type=text],
+  input[type=email] {
+    @apply w-full h-12 rounded-lg border border-line bg-raised px-4 text-ink placeholder:text-muted transition;
+  }
 
-    article img+em, article picture+em{
-      @apply block text-center text-sm -mt-6 text-savjeelightgrey3 pb-8
-    }
+  input[type=text]:focus,
+  input[type=email]:focus {
+    @apply outline-none border-accent ring-4 ring-accent/15;
+  }
 
-    hr{
-      @apply border-savjeelightgrey4
-    }
+  article img, article video {
+    @apply mx-auto;
+  }
 
-    code{
-      @apply whitespace-pre-wrap break-words
-    }
+  /* Image captions: an <em> directly after an image */
+  article img+em, article picture+em {
+    @apply block text-center text-sm -mt-5 text-muted pb-8 not-italic;
+  }
 
-    /* pre,
-    pre[class*=language-]{
-      @apply bg-savjeelightgrey2 p-4 my-4 border border-savjeelightgrey4 text-sm
-      
-    } */
-/* 
-    pre,
-    code{
-      @apply overflow-x-auto whitespace-pre
-    }
+  hr {
+    @apply border-line;
+  }
 
-    article p code{
-      @apply bg-savjeelightgrey py-0.5 px-1 border border-savjeeblack text-sm
-    } */
+  code {
+    @apply whitespace-pre-wrap break-words;
+  }
+
+  /* Slightly dim bright images in dark mode so white product shots
+     don't glare. */
+  @media (prefers-color-scheme: dark) {
+    .prose img {
+      filter: brightness(.9);
+    }
+  }
 }
 
 @tailwind components;
 
 @layer components {
-
-  /* For the static YouTube player */
-  .play-button{
-    background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNjAuMTk3IiBoZWlnaHQ9IjYyIj48ZGVmcz48cGF0aCBpZD0iQSIgZD0iTTI5My44MDIgMTUwdjU0bDUyLjE5Ny0yNi43NjZ6Ii8+PGZpbHRlciB4PSItMTMuNCUiIHk9Ii05LjMlIiB3aWR0aD0iMTI2LjglIiBoZWlnaHQ9IjEyNS45JSIgaWQ9IkIiPjxmZU9mZnNldCBkeT0iMiIgaW49IlNvdXJjZUFscGhhIi8+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMiIvPjxmZUNvbG9yTWF0cml4IHZhbHVlcz0iMCAwIDAgMCAwICAgMCAwIDAgMCAwICAgMCAwIDAgMCAwICAwIDAgMCAwLjUgMCIvPjwvZmlsdGVyPjwvZGVmcz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMjg5LjgwMiAtMTQ4KSIgZmlsbC1ydWxlPSJldmVub2RkIj48dXNlIGZpbGw9IiMwMDAiIGZpbHRlcj0idXJsKCNCKSIgeGxpbms6aHJlZj0iI0EiLz48dXNlIGZpbGw9IiNmZmYiIHhsaW5rOmhyZWY9IiNBIi8+PC9nPjwvc3ZnPg==');
-    @apply w-full h-full bg-no-repeat border-none;
+  .containerX {
+    @apply px-4 sm:px-6 mx-auto max-w-6xl;
   }
 
-  .player iframe{
-    @apply w-full h-full z-10 absolute;
+  /* -------------------- Buttons -------------------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 h-12 px-6 rounded-lg font-semibold no-underline whitespace-nowrap transition duration-150;
+  }
+
+  .btn-sm {
+    @apply h-9 px-4 text-sm;
+  }
+
+  .btn-primary {
+    @apply btn bg-btn text-on-accent shadow-sm hover:bg-btn-hover hover:-translate-y-px hover:shadow-md;
+  }
+
+  .btn-secondary {
+    @apply btn border border-line bg-raised text-ink hover:border-muted/50 hover:bg-surface;
+  }
+
+  .btn-ghost-light {
+    @apply btn border border-white/25 text-white bg-white/5 hover:bg-white/15 hover:border-white/40;
+  }
+
+  .btn-primary:disabled {
+    @apply opacity-60 cursor-wait translate-y-0;
+  }
+
+  /* -------------------- Typography helpers -------------------- */
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.14em] text-accent-strong;
+  }
+
+  .page-title {
+    @apply text-4xl md:text-6xl font-extrabold tracking-tightest text-heading leading-[1.05];
+  }
+
+  .section-title {
+    @apply text-2xl md:text-3xl font-extrabold tracking-tight text-heading;
+  }
+
+  .meta {
+    @apply text-sm text-muted;
+  }
+
+  /* Plain link that only changes color on hover (cards, lists, nav) */
+  .link-plain {
+    @apply no-underline text-inherit hover:text-accent-strong;
+  }
+
+  /* Arrow link: "Read more →" */
+  .link-arrow {
+    @apply inline-flex items-center gap-1 font-semibold no-underline text-accent-strong hover:gap-2 transition-all;
+  }
+
+  /* -------------------- Cards & media -------------------- */
+  .card {
+    @apply relative flex flex-col h-full;
+  }
+
+  .media {
+    @apply relative block overflow-hidden rounded-xl bg-surface ring-1 ring-line aspect-video;
+  }
+
+  .media img {
+    @apply w-full h-full object-cover transition duration-300 ease-out;
+  }
+
+  .group:hover .media img {
+    @apply scale-[1.03];
+  }
+
+  /* Stretched link: makes the whole card clickable via the title link */
+  .stretched-link::after {
+    content: "";
+    @apply absolute inset-0 z-[1];
+  }
+
+  .tag-chip {
+    @apply relative z-[2] inline-flex items-center rounded-full bg-surface px-2.5 py-0.5 text-xs font-medium text-muted no-underline ring-1 ring-line hover:text-accent-strong hover:ring-accent/40 transition;
+  }
+
+  /* -------------------- Main navigation -------------------- */
+  .nav-link {
+    @apply relative px-3 py-2 rounded-lg text-[0.95rem] font-semibold text-muted no-underline hover:text-ink hover:bg-surface transition;
+  }
+
+  .nav-link.active {
+    @apply text-ink;
+  }
+
+  .nav-link.active::after {
+    content: "";
+    @apply absolute left-3 right-3 -bottom-[1px] h-0.5 rounded-full bg-accent;
+  }
+
+  /* -------------------- Static YouTube player -------------------- */
+  .play-button {
+    @apply flex items-center justify-center rounded-full bg-btn text-white shadow-lg transition duration-200;
+  }
+
+  .player iframe {
+    @apply w-full h-full z-10 absolute rounded-xl;
   }
 
   /* -------------------- Citations -------------------- */
   .csl-bib-body a {
-    @apply font-normal no-underline text-sm 
+    @apply font-normal no-underline text-sm
   }
 
-  .csl-bib-body .csl-entry{
+  .csl-bib-body .csl-entry {
     @apply pb-4 leading-none
   }
 
   .footnote-ref a {
-    @apply text-savjeelightgrey3
+    @apply text-muted no-underline
   }
 
-  section.footnotes{
-    @apply text-sm
+  section.footnotes {
+    @apply text-sm text-muted
   }
 }
 

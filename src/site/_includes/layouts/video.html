@@ -1,24 +1,64 @@
 ---
-layout: page
-no_title: true
+layout: default
 ---
 
-<div class="mt-12">
-  {% render "youtube-embed.html", videoId:videoId, videoDescription: title %}
-</div>
+<div class="containerX pt-8 md:pt-12">
+    <a href="/videos/" class="link-arrow text-sm mb-6">&larr; All videos</a>
 
-<article class="prose dark:prose-dark max-w-none pt-12">
-    <p>
-        <a href="/videos/" class="no-underline">&larr; Back to videos</a>
-    </p>
-    <h1 class="mt-5">
-        {{ title | escape_once }}
-    </h1>
-
-    <div class="max-w-3xl">
-        {{ content }}
+    <div class="mt-5">
+        {% render "youtube-embed.html", videoId:videoId, videoDescription: title %}
     </div>
-</article>
+
+    <div class="mt-10 grid gap-10 lg:grid-cols-[1fr_20rem]">
+        <article>
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tightest leading-[1.1] text-heading text-balance">
+                {{ title | escape_once }}
+            </h1>
+
+            <div class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 meta">
+                {% if date %}<time datetime="{{ date | date: '%Y-%m-%d' }}">{{ date | date: "%B %-d, %Y" }}</time>{% endif %}
+                {% if duration %}<span aria-hidden="true">&middot;</span><span>{{ duration | divided_by: 60 | floor }} min video</span>{% endif %}
+                {% if tags and tags.size > 0 %}<span aria-hidden="true">&middot;</span>{% render "components/tags.html", tags: tags, limit: 4 %}{% endif %}
+            </div>
+
+            <div class="prose dark:prose-dark mt-8">
+                {{ content }}
+            </div>
+        </article>
+
+        <aside class="lg:pt-2">
+            <div class="rounded-2xl border border-line bg-surface p-6">
+                <p class="font-bold text-heading">Enjoyed this video?</p>
+                <p class="mt-1 text-sm text-muted">Subscribe to Simply Explained on YouTube for more plain-English explainers.</p>
+                <a href="https://www.youtube.com/@simplyexplained?sub_confirmation=1" target="_blank" rel="noopener" class="btn-primary btn-sm mt-4 w-full">
+                    {% render "icons/youtube.html" %} Subscribe on YouTube
+                </a>
+            </div>
+        </aside>
+    </div>
+
+    {% assign related = collections.videos | getRelated: tags, page.inputPath %}
+    {% if related.size == 0 %}{% assign related = collections.videos %}{% endif %}
+    <section class="mt-20" aria-labelledby="more-videos">
+        <div class="flex items-end justify-between gap-4 mb-8">
+            <h2 id="more-videos" class="section-title">More videos</h2>
+            <a href="/videos/" class="link-arrow text-sm">See all &rarr;</a>
+        </div>
+        <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {% assign shown = 0 %}
+            {% for vid in related %}
+                {% if vid.url == page.url %}{% continue %}{% endif %}
+                {% if shown == 3 %}{% break %}{% endif %}
+                {% assign shown = shown | plus: 1 %}
+                <div class="{% if shown == 3 %}sm:max-lg:hidden{% endif %}">{% render "components/preview-universal-vertical.html", item: vid, duration: vid.data.duration %}</div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <div class="mt-20">
+        {% render "components/newsletter-box.html", turnstileSitekey: turnstile.sitekey %}
+    </div>
+</div>
 
 {% comment %} *********** Structured data for Google *********** {% endcomment %}
 <script type="application/ld+json">

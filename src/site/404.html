@@ -4,15 +4,19 @@ permalink: 404.html
 title: 404 - Page not found
 ---
 
-<div class="mx-auto max-w-5xl prose dark:prose-dark mt-10">
-        <h1>{{title}}</h1>
-        <p>Oops. Seems like the page you're looking for doesn't exist anymore...</p>
-
-        <p>Have a look at my recent content and you might get surprised!</p>
-</div>
-
-<div class="bg-savjeelightgrey5 py-20 mt-8">
-        <div class="mx-auto max-w-5xl">
-                {% include "components/latest-content.html" %}
+<div class="containerX pt-16 md:pt-24">
+    <div class="max-w-2xl">
+        <p class="eyebrow">Error 404</p>
+        <h1 class="page-title mt-3">Page not found</h1>
+        <p class="mt-5 text-lg md:text-xl leading-relaxed text-muted">Oops. Seems like the page you're looking for doesn't exist anymore...</p>
+        <p class="mt-2 text-lg md:text-xl leading-relaxed text-muted">Have a look at my recent content and you might get surprised!</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+            <a href="/" class="btn-primary">Go to the homepage</a>
+            <a href="/blog/" class="btn-secondary">Browse the blog</a>
         </div>
+    </div>
+
+    <div class="mt-16">
+        {% include "components/latest-content.html" %}
+    </div>
 </div>

@@ -15,17 +15,18 @@ layout: default
 	{% assign total_duration = total_duration | plus: duration %}
 {% endfor %}
 
-<div class="containerX mt-12">
+<div class="containerX pt-8 md:pt-12">
+	<a href="/courses/" class="link-arrow text-sm">&larr; All courses</a>
+
+	<div class="mt-5">
 	{% assign videoDesc = courseName | append: " - " | append: title %}
 	{% render "youtube-embed.html", videoId:videoId, videoDescription: videoDesc %}
+	</div>
 
-	<p class="mt-12 mb-5">
-		<a href="/courses/" class="no-underline">← Back to courses</a>
-	</p>
-
-	<div class="flex flex-col md:flex-row">
-		<article class="flex-1 overflow-auto pr-8 prose dark:prose-dark">
-			<h1 class="mt-0">
+	<div class="mt-10 grid gap-10 lg:grid-cols-[1fr_22rem] lg:items-start">
+		<article class="min-w-0">
+			<p class="eyebrow">{% if order == 1 %}Course{% else %}{{ courseName }} &middot; Lesson {{ order }}{% endif %}</p>
+			<h1 class="mt-3 text-3xl md:text-5xl font-extrabold tracking-tightest leading-[1.1] text-heading text-balance">
 				{% if order == 1 %}
 					{{ courseName }}
 				{% else %}
@@ -34,65 +35,59 @@ layout: default
 			</h1>
 
 			{% if order == 1 %}
-				<div class="pb-6 -mt-6">
-					<span class="pr-4">Available on</span>
-
+				<div class="mt-6 flex flex-wrap items-center gap-3">
+					<span class="meta">Available on</span>
 					{%- for platform in available_platforms -%}
-						<a href="{{platform.url}}" class="bg-savjeered text-savjeewhite px-4 py-2 rounded-3xl no-underline mr-2">
+						<a href="{{platform.url}}" class="btn-primary btn-sm">
 							{{- platform.name -}}
-						</a>	
+						</a>
 					{% endfor %}
 				</div>
-			{% endif %} 
+			{% endif %}
 		
-			<div>
+			<div class="prose dark:prose-dark mt-8">
 				{{ content }}
 			</div>
 		</article> 
 
-		<nav class="order-2 w-full md:w-80 md:order-none" role="navigation" aria-label="Table of contents">
-			<div class="p-6 bg-savjeelightgrey5 dark:bg-darkmode-alt-bg dark:text-savjeewhite">
-				<p class="font-bold">
-					{{ videos_in_course | size }} videos | {{total_duration | divided_by: 60, true }} min.
-				</p>
+		<nav class="lg:sticky lg:top-24" aria-label="Course lessons">
+			<div class="rounded-2xl border border-line bg-surface overflow-hidden">
+				<div class="px-5 py-4 border-b border-line">
+					<p class="font-bold text-heading">{{ courseName }}</p>
+					<p class="meta mt-0.5">{{ videos_in_course | size }} videos &middot; {{total_duration | divided_by: 60, true }} min</p>
+				</div>
 
+				<ol class="p-2 max-h-[70vh] overflow-y-auto">
 				{% assign last_seen_section = "" %}
 				{% for vid in videos_in_course %}
 					{% if last_seen_section != vid.data.section and vid.data.section != null %}
-						<div class="font-bold text-sm text-savjeelightgrey3 mt-8 uppercase">
+						<li class="px-3 pt-5 pb-1 text-xs font-bold uppercase tracking-[0.12em] text-muted">
 							{{vid.data.section}}
-						</div>
+						</li>
 					{% endif %}
 
 					{% assign last_seen_section = vid.data.section %}
+					{% assign isCurrent = false %}
+					{% if page.url == vid.url %}{% assign isCurrent = true %}{% endif %}
 
-					<div class="text-sm border-b py-3 border-savjeelightgrey last:border-0 flex">
+					<li>
 						{% if vid.data.paywalled == true %}
-						<div class="group relative cursor-pointer">
-							<div class="absolute invisible group-hover:visible w-60 bg-savjeewhite dark:bg-savjeelightgrey3 shadow-md text-sm rounded-md mt-6 py-2 px-4 z-10">
-								Buy this course to watch the video
-							</div>
-							<svg width="16" height="16" viewBox="0 0 24 24" class="dark:fill-savjeewhite mr-1" xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd" clip-rule="evenodd"><path d="M6 6c0-3.311 2.689-6 6-6s6 2.688 6 6v4h3v14h-18v-14h3v-4zm14 5h-16v12h16v-12zm-13-5v4h10v-4c0-2.76-2.24-5-5-5s-5 2.24-5 5z"/></svg>
+						<div class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-muted" title="Buy this course to watch the video">
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-label="Locked"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+							<span class="flex-1">{{ vid.data.title }}</span>
+							<span class="tabular-nums text-xs">{{ vid.data.duration | divided_by: 60, true | prepend: '00' | slice: -2, 2 }}:{{ vid.data.duration | modulo: 60 | prepend: '00' | slice: -2, 2 }}</span>
 						</div>
+						{% else %}
+						<a href="{{vid.url}}" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm no-underline transition {% if isCurrent %}bg-raised text-ink font-semibold ring-1 ring-line shadow-card{% else %}text-body hover:bg-raised hover:text-ink{% endif %}" {% if isCurrent %}aria-current="page"{% endif %}>
+							<span class="shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold tabular-nums {% if isCurrent %}bg-btn text-on-accent{% else %}bg-bg text-muted ring-1 ring-line{% endif %}">{{ forloop.index }}</span>
+							<span class="flex-1">{{ vid.data.title }}</span>
+							<span class="tabular-nums text-xs text-muted">{{ vid.data.duration | divided_by: 60, true | prepend: '00' | slice: -2, 2 }}:{{ vid.data.duration | modulo: 60 | prepend: '00' | slice: -2, 2 }}</span>
+						</a>
 						{% endif %}
-						<div class="flex-1 pr-4">
-							{% if page.url == vid.url or vid.data.paywalled == true %}
-								{% if vid.data.paywalled == true %}
-								{% else %}
-									{{ forloop.index }}.
-								{% endif %}
-								{{ vid.data.title }}
-							{% else %}
-								<a href="{{vid.url}}" class="no-underline font-light">{{forloop.index}}. {{ vid.data.title }}</a>
-							{% endif %}
-						</div>
-						<div class="text-savjeelightgrey3">
-							{{ vid.data.duration | divided_by: 60, true | prepend: '00' | slice: -2, 2 }}:{{ vid.data.duration | modulo: 60 | prepend: '00' | slice: -2, 2 }}
-						</div>
-					</div>
+					</li>
 				{% endfor %}
+				</ol>
 			</div>
-			
 		</nav>
 	</div>
 

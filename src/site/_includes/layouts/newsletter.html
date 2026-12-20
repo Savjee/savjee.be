@@ -1,35 +1,44 @@
 ---
-layout: narrow 
+layout: default
 ---
 
-<div class="px-4 md:px-0 prose dark:prose-dark max-w-none">
-    <p>
-        <a href="/newsletter/" class="no-underline">&larr; Back to newsletters</a>
-    </p>
-    
-    <h1 class="mb-3">
-        {{ title }}
-    </h1>
-    
-    <div class="mb-10 text-sm text-savjeelightgrey3">
-        Sent on
-        <time class="date" datetime="{{ page.date | date: '%Y-%m-%dT00:00:00+01:00' }}">{{ page.date | date: "%B %d, %Y" }}</time>
+{% assign minutes = content | readingTime %}
+
+<div class="containerX">
+    <header class="mx-auto max-w-prose pt-10 md:pt-16 pb-8 md:pb-10">
+        <a href="/newsletter/" class="eyebrow no-underline hover:underline">&larr; Newsletter archive</a>
+
+        <h1 class="mt-4 text-[2rem] leading-[1.12] md:text-[2.75rem] md:leading-[1.1] font-extrabold tracking-tightest text-heading text-balance">
+            {{ title }}
+        </h1>
+
+        <div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 meta">
+            <span>Sent on <time class="date" datetime="{{ page.date | date: '%Y-%m-%dT00:00:00+01:00' }}">{{ page.date | date: "%B %-d, %Y" }}</time></span>
+            <span aria-hidden="true">&middot;</span>
+            <span>{{ minutes }} min read</span>
+        </div>
+    </header>
+
+    <div class="relative mx-auto max-w-prose">
+        <aside class="hidden lg:block absolute -left-20 top-0 bottom-0" aria-label="Share this edition">
+            <div>
+                {% render "components/share-buttons-vertical.html", page: page, title: title, vertical: true %}
+            </div>
+        </aside>
+
+        <article class="prose dark:prose-dark max-w-none">
+            {{ content }}
+        </article>
+
+        <div class="mt-12 border-t border-line pt-8">
+            {% render "components/share-buttons-vertical.html", page: page, title: title %}
+        </div>
+    </div>
+
+    <div class="mx-auto max-w-5xl mt-16">
+        {% render "components/newsletter-box.html", turnstileSitekey: turnstile.sitekey %}
     </div>
 </div>
-
-<article class="px-4 md:px-0 prose dark:prose-dark max-w-none relative">
-    <div class="md:absolute md:-left-16">
-        {% render "components/share-buttons-vertical.html", page: page, title: title %}
-    </div>
-
-    <div>
-        {{ content }}
-    </div>
-</article>
-
-<br>
-
-{% render "components/newsletter-box.html", turnstileSitekey: turnstile.sitekey %}
 
 {% comment %} *********** Structured data for Google *********** {% endcomment %}
 <script type="application/ld+json">

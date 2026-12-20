@@ -1,6 +1,8 @@
 ---
 title: "How many hamsters are needed to charge a Tesla?"
 date: 2024-06-25
+thumbnail: true
+upload_directory: /uploads/2024-06-hamsters-charge-tesla
 tags:
     - Energy
 ---

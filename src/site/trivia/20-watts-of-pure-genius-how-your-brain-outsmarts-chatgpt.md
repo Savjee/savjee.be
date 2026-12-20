@@ -1,6 +1,8 @@
 ---
 title: "20 Watts of Pure Genius: How Your Brain Outsmarts ChatGPT"
 date: 2024-09-17
+thumbnail: true
+upload_directory: /uploads/2024-09-brain-vs-chatgpt-20-watts
 tags:
     - AI 
     - LLM

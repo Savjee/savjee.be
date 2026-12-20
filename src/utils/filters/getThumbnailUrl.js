@@ -14,7 +14,7 @@ module.exports = (item) => {
         return url + "resources/thumb.jpg";
     }
 
-    if(url.startsWith("/blog/") && item.data?.upload_directory){
+    if((url.startsWith("/blog/") || url.startsWith("/trivia/")) && item.data?.upload_directory){
         if(!item.data.upload_directory){
             return null;
         }

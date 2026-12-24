@@ -91,9 +91,38 @@ layout: default
 		</nav>
 	</div>
 
+	{% comment %} Same description logic as the meta description in default.html {% endcomment %}
+	{% assign article_description = quote | default: page.excerpt | default: content | md | strip_html | truncate:250 | strip_newlines | strip %}
 	{% comment %} *********** Structured data for Google *********** {% endcomment %}
 	<script type="application/ld+json">
 	[
+		{
+			"@context": "https://schema.org",
+			"@type": "Article",
+			"headline": {{ title | json }},
+			{% if article_description != "" %}
+			"description": {{ article_description | json }},
+			{% endif %}
+			{% if videoId %}
+			"image": [
+				"https://i.ytimg.com/vi/{{ videoId }}/hqdefault.jpg"
+			],
+			{% endif %}
+			{% if date %}
+			"datePublished": "{{ page.date | date: "%Y-%m-%dT00:00:00+01:00" }}",
+			{% endif %}
+			"author": {
+				"@type": "Person",
+				"name": "Xavier Decuyper",
+				"url": "https://simplyexplained.com"
+			},
+			"publisher": {
+				"@type": "Organization",
+				"name": "Simply Explained",
+				"url": "{% baseUrl %}"
+			},
+			"mainEntityOfPage": "{% baseUrl %}{{ page.url }}"
+		},
 		{
 			"@context": "https://schema.org",
 			"@type": "BreadcrumbList",

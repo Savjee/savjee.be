@@ -70,7 +70,9 @@
         <meta name="twitter:image:src" content="{% baseUrl %}{{upload_directory}}/thumb_twitter.jpg">
         <meta property="og:image" content="{% baseUrl %}{{upload_directory}}/thumb_facebook.jpg">
     {% else %}
-        <meta name="twitter:card" content="summary">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:image" content="{% baseUrl %}/assets/img/og-default.jpg">
+        <meta property="og:image" content="{% baseUrl %}/assets/img/og-default.jpg">
     {% endif %}
 
     <meta name="generator" content="{{ eleventy.generator }}">

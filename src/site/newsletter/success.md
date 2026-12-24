@@ -23,7 +23,7 @@ eleventyExcludeFromCollections: true
             {% for issue in recent_issues %}
                 {% if forloop.index <= 5 %}
                     <div class="mb-10">
-                        <span class="text-sm opacity-60 block">Issue {{ issue.data.title | split: ":" | first }} &middot; {{ issue.date | date: "%B %Y" }}</span>
+                        <span class="text-sm opacity-60 block">Issue {{ issue.data.title | split: ":" | first }} &middot; <time datetime="{{ issue.date | date: '%Y-%m', 0 }}">{{ issue.date | date: "%B %Y" }}</time></span>
                         <a href="{{ issue.url }}" class="font-bold text-xl text-savjeered hover:underline leading-snug">{{ issue.data.title | split: ":" | last | strip }}</a>
                     </div>
                 {% endif %}

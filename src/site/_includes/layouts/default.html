@@ -56,6 +56,37 @@
     <meta property="og:url" content="{% baseUrl %}{{page.url}}">
     <meta property="og:description" content="{{ description }}">
     <meta property="og:type" content="article">
+
+    {%- comment -%}
+        Machine-readable publication dates, only when a reliable date exists.
+        Same sources as sitemap.xml: the frontmatter 'date', else a date in
+        the filename (YYYY-MM-DD-slug.md, used by posts), else a video's
+        'uploadDate'. The modified time comes from 'date_updated', 'updated'
+        or 'modified'. Never Eleventy's file-creation date or the build date.
+    {%- endcomment -%}
+    {%- assign meta_file_name = page.inputPath | split: '/' | last -%}
+    {%- assign meta_has_filename_date = false -%}
+    {%- if meta_file_name.size > 11 -%}
+        {%- assign meta_dash1 = meta_file_name | slice: 4 -%}
+        {%- assign meta_dash2 = meta_file_name | slice: 7 -%}
+        {%- assign meta_dash3 = meta_file_name | slice: 10 -%}
+        {%- if meta_dash1 == '-' and meta_dash2 == '-' and meta_dash3 == '-' -%}
+            {%- assign meta_has_filename_date = true -%}
+        {%- endif -%}
+    {%- endif -%}
+    {%- assign meta_published = false -%}
+    {%- if date or meta_has_filename_date -%}
+        {%- assign meta_published = page.date -%}
+    {%- elsif uploadDate -%}
+        {%- assign meta_published = uploadDate -%}
+    {%- endif -%}
+    {%- assign meta_modified = date_updated | default: updated | default: modified -%}
+    {%- if meta_published %}
+    <meta property="article:published_time" content="{{ meta_published | date: '%Y-%m-%dT00:00:00+01:00', 0 }}">
+    {%- endif -%}
+    {%- if meta_modified %}
+    <meta property="article:modified_time" content="{{ meta_modified | date: '%Y-%m-%dT00:00:00+01:00', 0 }}">
+    {%- endif %}
     <meta property="fb:app_id" content="805673586165209">
 
     {% comment %} Color of topbar on mobile {% endcomment %}

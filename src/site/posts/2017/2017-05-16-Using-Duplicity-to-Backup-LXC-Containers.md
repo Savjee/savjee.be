@@ -63,7 +63,11 @@ To make a backup with Duplicity, simply give it a source and a destination for y
 
 Here is a more practical example: taking a backup of my Nginx container and uploading it to a SFTP server:
 
+<!--email_off-->
+
 <pre>duplicity /var/lib/lxc/nginx sftp://username@some-server.com/some-dir/</pre>
+
+<!--/email_off-->
 
 When you run this command for the first time, Duplicity will take a full copy of your directory. Subsequent runs will only backup incrementally. Simple!
 

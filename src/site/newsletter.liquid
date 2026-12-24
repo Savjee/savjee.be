@@ -50,7 +50,7 @@ no_title: true
                         {% endif %}
                         <div class="flex-1 min-w-0 md:flex md:items-baseline md:justify-between md:gap-6">
                             <a href="{{newsletter.url}}" class="link-plain stretched-link font-semibold text-heading leading-snug">{{ newsletter.data.title | remove_first: prefix }}</a>
-                            <span class="block md:inline shrink-0 mt-1 md:mt-0 meta tabular-nums">{{ newsletter.date | date: "%b %-d" }}</span>
+                            <span class="block md:inline shrink-0 mt-1 md:mt-0 meta tabular-nums"><time datetime="{{ newsletter.date | date: '%Y-%m-%d', 0 }}">{{ newsletter.date | date: "%b %-d" }}</time></span>
                         </div>
                     </li>
                 {% endfor %}

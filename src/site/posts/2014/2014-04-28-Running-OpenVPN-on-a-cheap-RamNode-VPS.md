@@ -55,6 +55,8 @@ cp -r /usr/share/easy-rsa/* /etc/openvpn/easy-rsa/
 
 Edit the file ``/etc/openvpn/easy-rsa/vars`` and configure the ``KEY_`` values:
 
+<!--email_off-->
+
 <pre>
 export KEY_PROVINCE="OV"
 export KEY_CITY="Gent"
@@ -64,6 +66,8 @@ export KEY_CN=SavjeeVPN
 export KEY_NAME=SavjeeVPN
 export KEY_OU=SavjeeVPN
 </pre>
+
+<!--/email_off-->
 
 Now we can generate the required server certificates:
 

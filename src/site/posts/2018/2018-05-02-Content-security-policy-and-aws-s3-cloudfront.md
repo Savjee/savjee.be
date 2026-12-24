@@ -199,9 +199,13 @@ However, this can cause privacy issue's, especially if you keep sensitive inform
 
 To give you an example of this, let's imagine that user visited a page to update his profile and that this is the URL of that page:
 
+<!--email_off-->
+
 ```
 https://my-website.com/user_update?name=Xavier&email=hi@savjee.be
 ```
+
+<!--/email_off-->
 
 When the user clicks on an external link, his `name` and `email` will be exposed to the external website because of the Referrer.
 

@@ -1,0 +1,61 @@
+---
+layout: null
+permalink: sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    {%- comment -%}
+        Homepage and section index pages. These have no reliable
+        modification date, so <lastmod> is left out on purpose.
+    {%- endcomment -%}
+    {%- assign section_paths = '/,/trivia/,/blog/,/videos/,/courses/,/newsletter/' | split: ',' -%}
+    {%- for section_path in section_paths %}
+    <url>
+        <loc>{% baseUrl %}{{ section_path }}</loc>
+    </url>
+    {%- endfor -%}
+
+    {%- comment -%}
+        Same collections as sitemap.txt. <lastmod> comes from an explicit
+        'updated'/'modified' field, else the frontmatter 'date', else a
+        date in the filename (YYYY-MM-DD-slug.md, used by posts), else a
+        video's 'uploadDate'.
+        Items without any of these are listed without <lastmod>, so we
+        never fall back on Eleventy's file-creation date or the build date.
+    {%- endcomment -%}
+    {%- assign collection_names = 'trivia,posts,videos,courses,newsletter' | split: ',' -%}
+    {%- for collection_name in collection_names -%}
+    {%- for item in collections[collection_name] -%}
+        {%- assign file_name = item.inputPath | split: '/' | last -%}
+        {%- assign has_filename_date = false -%}
+        {%- if file_name.size > 11 -%}
+            {%- assign dash1 = file_name | slice: 4 -%}
+            {%- assign dash2 = file_name | slice: 7 -%}
+            {%- assign dash3 = file_name | slice: 10 -%}
+            {%- if dash1 == '-' and dash2 == '-' and dash3 == '-' -%}
+                {%- assign has_filename_date = true -%}
+            {%- endif -%}
+        {%- endif -%}
+
+        {%- assign has_lastmod = true -%}
+        {%- if item.data.updated -%}
+            {%- assign lastmod = item.data.updated -%}
+        {%- elsif item.data.modified -%}
+            {%- assign lastmod = item.data.modified -%}
+        {%- elsif item.data.date or has_filename_date -%}
+            {%- assign lastmod = item.date -%}
+        {%- elsif item.data.uploadDate -%}
+            {%- assign lastmod = item.data.uploadDate -%}
+        {%- else -%}
+            {%- assign has_lastmod = false -%}
+        {%- endif %}
+    <url>
+        <loc>{% baseUrl %}{{ item.url }}</loc>
+        {%- if has_lastmod %}
+        <lastmod>{{ lastmod | date: "%Y-%m-%d", 0 }}</lastmod>
+        {%- endif %}
+    </url>
+    {%- endfor -%}
+    {%- endfor %}
+</urlset>

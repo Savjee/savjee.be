@@ -16,7 +16,7 @@ In this video we'll take a look at what programming languages, operating systems
 
 <!--more-->
 
-# Sources
+## Sources
 {% bibtex %}
 @online{src,
     title={ELC: SpaceX lessons learned},

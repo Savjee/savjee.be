@@ -19,7 +19,7 @@ Currently, ODNS is not yet widely supported, but that could quickly change! Espe
 
 <!--more-->
 
-# Sources
+## Sources
 This video wouldn't be possible without the work of others. Here are the sources I've used during my research & script writing:
 
 {% bibtex %}

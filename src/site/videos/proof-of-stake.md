@@ -14,7 +14,7 @@ Cryptocurrencies like Bitcoin and Ethereum uses enormous amounts of energy. That
 
 <!--more-->
 
-# Sources
+## Sources
 {% bibtex %}
 
 @online{src,

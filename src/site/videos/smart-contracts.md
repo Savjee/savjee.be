@@ -16,7 +16,7 @@ These contracts allow you to lock up your funds and release them when certain co
 
 <!--more-->
 
-# Sources
+## Sources
 
 {% bibtex %}
 @online{src,

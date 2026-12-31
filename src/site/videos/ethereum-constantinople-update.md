@@ -14,7 +14,7 @@ Ethereum is about to get another big update. It's called Constantinople and will
 
 <!--more-->
 
-# Sources
+## Sources
 This video wouldn't be possible without the work of others. Here are the sources I've used during my research & script writing:
 
 {% bibtex %}

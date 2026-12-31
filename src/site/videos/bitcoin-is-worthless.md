@@ -16,7 +16,7 @@ How can Bitcoin have any value? Is Ethereum worthless? Well, yeah! But so are yo
 
 Disclaimer: I'm trying to convince you to buy crypto. Just putting things into context.
 
-# Sources
+## Sources
 This video wouldn't be possible without the work of others. Here are the sources I've used during my research & script writing:
 
 {% bibtex %}

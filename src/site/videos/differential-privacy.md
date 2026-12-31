@@ -14,7 +14,7 @@ Companies are collecting more and more data about us and that can cause harm. Wi
 
 <!--more-->
 
-# Sources
+## Sources
 {% bibtex %}
 
 @article{TCS-042,

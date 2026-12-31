@@ -17,7 +17,7 @@ SpaceX plans to launch 12,000 satellites to provide world-wide internet coverage
 
 Well, let's find out!
 
-# Sources
+## Sources
 This video wouldn't be possible without the work of others. Here are the sources I've used during my research & script writing:
 
 {% bibtex %}

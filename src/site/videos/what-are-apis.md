@@ -15,7 +15,7 @@ APIs are very technical, and yet they are used everywhere. Simply put: APIs allo
 <!--more-->
 
 
-# Sources
+## Sources
 This video wouldn't be possible without the work of others. Here are the sources I've used during my research & script writing:
 
 {% bibtex %}

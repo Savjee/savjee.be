@@ -18,7 +18,7 @@ The Domain Name System is an important protocol that helps make the internet acc
 
 Music used in this video: [Oxygen Garden by Chris Zabriskie](https://freemusicarchive.org/music/Chris_Zabriskie/Divider/05_-_Oxygen_Garden)
 
-# Sources
+## Sources
 This video wouldn't be possible without the work of others. Here are the sources I've used during my research & script writing:
 
 {% bibtex %}

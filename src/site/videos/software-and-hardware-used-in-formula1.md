@@ -16,7 +16,7 @@ F1 cars have a lot of hardware and software on board. In this video, I explore w
 <!--more-->
 
 
-# Sources
+## Sources
 This video wouldn't be possible without the work of others. Here are the sources I've used during my research & script writing:
 
 {% bibtex %}

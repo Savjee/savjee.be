@@ -83,7 +83,7 @@ Let me know your thoughts in the comments below and follow me on [Mastodon](http
 
 ---
 
-# Sources
+## Sources
 This video wouldn't be possible without the work of others. Here are the sources I've used during my research & script writing:
 
 {% bibtex %}

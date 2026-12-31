@@ -13,7 +13,7 @@ Not all cryptocurrencies have their own blockchains. Instead they run on top of 
 
 <!--more-->
 
-# Sources
+## Sources
 {% bibtex %}
 
 @online{src,

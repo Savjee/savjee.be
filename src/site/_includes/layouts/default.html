@@ -6,9 +6,14 @@
 
     <title>{{ title | escape_once }} | Simply Explained</title>
     
+    {% comment %}
+        A hand-written `description` in the frontmatter wins. Otherwise the
+        description is derived from the quote, excerpt or content.
+        metaDescription cuts it at a word boundary to max. 160 characters.
+    {% endcomment %}
     {% assign fallback_description = content %}
-    {% assign description = quote | default: page.excerpt | default: fallback_description %}
-    {% assign description = description | md | strip_html | truncate:250 | strip_newlines %}
+    {% assign description = description | default: quote | default: page.excerpt | default: fallback_description %}
+    {% assign description = description | md | strip_html | metaDescription: 160 %}
 
     <link rel="alternate" type="application/rss+xml" title="Simply Explained Feed" href="{% baseUrl %}/atom.xml">
     <meta name="description" content="{{ description }}">

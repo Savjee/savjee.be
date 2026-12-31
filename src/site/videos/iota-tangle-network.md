@@ -15,7 +15,7 @@ How does IOTA's tangle work and how does it compare to a traditional blockchain 
 
 Small mistake I made in the video: Bitcoin was launched in 2008, not 2012!
 
-# Sources
+## Sources
 
 {% bibtex %}
 @online{src,

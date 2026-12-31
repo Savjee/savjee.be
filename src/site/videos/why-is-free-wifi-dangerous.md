@@ -17,7 +17,7 @@ We know public WiFi shouldn't be trusted, but why? What are the risks when do yo
 
 Music used in this video: [Ticker by Silent Partner](https://youtu.be/K0_VDom80DM)
 
-# Sources
+## Sources
 This video wouldn't be possible without the work of others. Here are the sources I've used during my research & script writing:
 
 {% bibtex %}

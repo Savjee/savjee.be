@@ -20,7 +20,7 @@ NoSQL databases can operate in multiple modes: as key-value store, document stor
 
 You can run your own NoSQL database with software like Cassandra, CouchDB, MongoDB or Scylla. You can also use a cloud version like AWS DynamoDB, Google Cloud BigTable or Azure CosmosDB.
 
-# Sources
+## Sources
 This video wouldn't be possible without the work of others. Here are the sources I've used during my research & script writing:
 
 {% bibtex %}

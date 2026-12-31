@@ -25,7 +25,7 @@ Tracking pixels are small 1x1 images that are practically invisible, and yet, th
 * Privacy Badger: [https://www.eff.org/privacybadger](https://www.eff.org/privacybadger)
 
 
-# Sources
+## Sources
 
 This video wouldn't be possible without the work of others. Here are the sources I've used during my research & script writing:
 

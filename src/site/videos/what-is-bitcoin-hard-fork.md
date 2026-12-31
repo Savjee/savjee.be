@@ -17,7 +17,7 @@ Cryptocurrencies are being developped by large groups of people. It happens from
 <!--more-->
 
 
-# Sources
+## Sources
 
 {% bibtex %}
 @online{src,

@@ -16,7 +16,7 @@ Use Graph Theory to transport a wolf🐺 , sheep 🐑 and cabbage 🥗 across a 
 Graph Theory is a field in mathemetatics that studies graphs. It can be applied to many problems and was invented in the 1736 by Leonhard Euler.
 
 
-# Sources
+## Sources
 This video wouldn't be possible without the work of others. Here are the sources I've used during my research & script writing:
 
 {% bibtex %}

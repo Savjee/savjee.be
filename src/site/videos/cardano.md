@@ -17,7 +17,7 @@ It boils down to: Scalability, Interoperability and Sustainability.
 
 Watch the video to learn more!
 
-# Sources
+## Sources
 
 {% bibtex %}
 @online{youtube,

@@ -31,7 +31,7 @@ Examples of serverless products include:
   * [Cosmos DB](https://azure.microsoft.com/en-us/services/cosmos-db/) (NoSQL database)
   * [Blob storage](https://azure.microsoft.com/en-us/services/storage/blobs/)
 
-# Sources
+## Sources
 This video wouldn't be possible without the work of others. Here are the sources I've used during my research & script writing:
 
 {% bibtex %}

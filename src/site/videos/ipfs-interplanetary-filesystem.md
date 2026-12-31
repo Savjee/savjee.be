@@ -16,7 +16,7 @@ Let's take a look at how IPFS works, how it can solve issue's like censorship an
 
 <!--more-->
 
-# Sources
+## Sources
 {% bibtex %}
 @online{src,
     title={An Introduction to IPFS},

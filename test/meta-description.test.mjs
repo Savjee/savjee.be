@@ -49,3 +49,7 @@ test("the filter has no dependencies (CI runs npm test without npm ci)", async (
     const source = await readFile(new URL("../src/utils/filters/metaDescription.js", import.meta.url), "utf8");
     assert.doesNotMatch(source, /require\(/);
 });
+
+test("numeric references follow the HTML spec (Windows-1252 range, invalid code points)", () => {
+    assert.equal(metaDescription("&#128; &#x93;hi&#x94; &#150; &#233; &#0; &#xD800;"), "€ “hi” – é \ufffd \ufffd");
+});

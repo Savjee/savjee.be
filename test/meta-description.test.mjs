@@ -39,3 +39,13 @@ test("one very long word falls back to a hard cut", () => {
 test("non-string input gives an empty string", () => {
     assert.equal(metaDescription(undefined), "");
 });
+
+test("common named entities are decoded, unknown ones are kept intact", () => {
+    assert.equal(metaDescription("a &middot; b &rarr; c &foo; d"), "a · b → c &foo; d");
+});
+
+test("the filter has no dependencies (CI runs npm test without npm ci)", async () => {
+    const { readFile } = await import("node:fs/promises");
+    const source = await readFile(new URL("../src/utils/filters/metaDescription.js", import.meta.url), "utf8");
+    assert.doesNotMatch(source, /require\(/);
+});

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Smart lights behind a wall switch (Shelly, Z-Wave, ESPHome)"
-description: "Keep your physical wall switches functional with smart bulbs (including Philips Hue). Guide for Shelly and similar in-wall modules with ESPHome/Home Assistant fallback logic."
+description: "Keep your wall switches working with smart bulbs (incl. Philips Hue). Guide for Shelly and similar in-wall modules with ESPHome/Home Assistant fallback."
 tags: ["Home Assistant", "ESPHome", "Shelly"]
 quote:
 thumbnail: /uploads/2022-10-smart-lights-behind-wall-switch/thumb_timeline.jpg

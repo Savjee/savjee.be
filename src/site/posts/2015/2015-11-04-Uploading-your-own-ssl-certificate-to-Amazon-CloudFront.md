@@ -4,6 +4,7 @@ title: Uploading your own SSL certificate to Amazon CloudFront
 description: "Upload your own SSL certificate to Amazon CloudFront using SNI. Enable HTTPS on your Jekyll blog with this step-by-step guide with AWS CLI."
 quote: 
 tags: [AWS]
+date_updated: 2016-01-24
 ---
 
 I've been wanting to add HTTPS support to my website for quite some time and never got around it. Enabling SSL has several benefits such as increased privacy and a slight boost in search ranking. I know that my blog doesn't really benefit from the increase of privacy, but I wanted to enable it anyway.
